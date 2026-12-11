@@ -3,18 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BahanAjar AI Pro — Generator Buku PDF, PPTX Visual & Word LKPD</title>
+  <title>BahanAjar AI Pro — Buku Tebal PDF, PPT Lengkap &amp; Word LKPD</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- jsPDF for Complete Book PDF with Accurate TOC -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <!-- PptxGenJS for PowerPoint with Transitions & Contextual Images -->
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
-  <!-- docx.js for Clean Native .docx Word Export -->
   <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .glass-card { background: rgba(255, 255, 255, 0.95); border: 1px solid #e2e8f0; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05); }
+    .glass-card { background: rgba(255, 255, 255, 0.96); border: 1px solid #e2e8f0; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05); }
     .loader { border: 3px solid #e2e8f0; border-top: 3px solid #2563eb; border-radius: 50%; width: 20px; height: 20px; animation: spin 0.8s linear infinite; display: inline-block; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   </style>
@@ -30,7 +27,7 @@
         </div>
         <div>
           <h1 class="font-bold text-lg leading-tight tracking-tight">BahanAjar AI <span class="text-blue-400">Pro</span></h1>
-          <p class="text-xs text-slate-400">1 Input Materi &rarr; Buku PDF, PPT Visual &amp; Word LKPD</p>
+          <p class="text-xs text-slate-400">Buku Ajar Multi-Bab PDF, PPT Materi Lengkap &amp; Word LKPD</p>
         </div>
       </div>
 
@@ -109,10 +106,9 @@
 
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Poin Khusus / Keinginan Guru (Opsional)</label>
-            <textarea id="inpCatatan" rows="4" placeholder="Tuliskan catatan singkat, misal:&#10;- Jelaskan konsep secara bertahap dengan contoh kehidupan sehari-hari&#10;- Sertakan rumus praktis dan contoh soal&#10;- LKPD berisi 5 soal diskusi & studi kasus kelompok" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <textarea id="inpCatatan" rows="4" placeholder="Tuliskan catatan singkat, misal:&#10;- Uraikan materi secara rinci agar buku tebal &amp; mendalam&#10;- Sertakan contoh soal, analisis kasus &amp; miskonsepsi&#10;- PPT lengkap tiap konsep dan LKPD 4 soal diskusi" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
           </div>
 
-          <!-- Mode Tabs -->
           <div class="pt-1">
             <div class="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
               <button id="tabAutoBtn" onclick="switchMode('auto')" class="flex-1 py-2 rounded-lg bg-white text-blue-700 shadow-sm transition">
@@ -124,27 +120,25 @@
             </div>
           </div>
 
-          <!-- Auto Mode Action -->
           <div id="panelAuto" class="pt-2">
             <button id="btnGenerateAuto" onclick="generateWithGemini()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition">
-              <span>Generate Buku PDF, PPTX &amp; Word Sekarang</span>
+              <span>Generate Buku Tebal, PPT Lengkap &amp; Word</span>
             </button>
             <p class="text-[11px] text-slate-500 mt-2 text-center">
-              Belum punya API Key? Klik <b>Mode Gratis (Copy-Paste JSON)</b> di atas—100% gratis tanpa kuota API.
+              Tanpa API Key? Gunakan <b>Mode Gratis (Copy-Paste JSON)</b> agar AI menghasilkan konten lengkap secara gratis.
             </p>
           </div>
 
-          <!-- Free Mode Action -->
           <div id="panelFree" class="hidden space-y-3 pt-2 border-t border-slate-100">
             <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-900 space-y-2">
               <p class="font-bold">Langkah Mode Gratis (Tanpa API Key):</p>
               <ol class="list-decimal ml-4 space-y-1">
-                <li>Klik <b>Salin Prompt AI</b> di bawah.</li>
+                <li>Klik <b>Salin Prompt Lengkap</b> di bawah.</li>
                 <li>Tempel ke Gemini / ChatGPT / Claude, lalu kirim.</li>
                 <li>Salin seluruh kode JSON balasannya dan tempel di kotak bawah ini.</li>
               </ol>
               <button onclick="copyFreePrompt()" class="w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">
-                1. Salin Prompt AI Siap Pakai
+                1. Salin Prompt AI (Buku Tebal &amp; PPT Lengkap)
               </button>
             </div>
 
@@ -171,32 +165,29 @@
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">3</span>
               Unduh Paket Perangkat Ajar
             </h2>
-            <p id="statusBanner" class="text-xs text-slate-500 mt-0.5">Contoh materi siap diunduh atau silakan generate materi baru.</p>
+            <p id="statusBanner" class="text-xs text-slate-500 mt-0.5">Contoh materi lengkap (4 subbab, glosarium, LKPD, kunci jawaban &amp; 9 slide PPT) siap diuji.</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- PDF Book -->
           <button onclick="downloadBookPDF()" class="group p-4 rounded-xl border-2 border-rose-200 bg-rose-50/60 hover:bg-rose-600 hover:border-rose-600 text-left transition">
             <div class="flex items-center justify-between mb-1.5">
               <span class="px-2 py-0.5 rounded bg-rose-600 group-hover:bg-white text-white group-hover:text-rose-600 text-[10px] font-extrabold uppercase">PDF Buku</span>
               <span class="text-rose-600 group-hover:text-white text-sm font-bold">&darr;</span>
             </div>
-            <div class="font-bold text-sm text-slate-900 group-hover:text-white">Buku Ajar Lengkap</div>
-            <p class="text-[11px] text-slate-600 group-hover:text-rose-100 mt-1">Cover, Daftar Isi Otomatis, Materi, Ringkasan, LKPD &amp; Daftar Pustaka.</p>
+            <div class="font-bold text-sm text-slate-900 group-hover:text-white">Buku Ajar Tebal</div>
+            <p class="text-[11px] text-slate-600 group-hover:text-rose-100 mt-1">Cover, Daftar Isi, 4 Subbab Uraian, Glosarium, LKPD, Kunci &amp; Pustaka.</p>
           </button>
 
-          <!-- PPTX -->
           <button id="btnDownloadPPT" onclick="downloadPPTX()" class="group p-4 rounded-xl border-2 border-amber-200 bg-amber-50/60 hover:bg-amber-600 hover:border-amber-600 text-left transition">
             <div class="flex items-center justify-between mb-1.5">
               <span class="px-2 py-0.5 rounded bg-amber-600 group-hover:bg-white text-white group-hover:text-amber-600 text-[10px] font-extrabold uppercase">PPTX Slide</span>
               <span class="text-amber-600 group-hover:text-white text-sm font-bold">&darr;</span>
             </div>
-            <div class="font-bold text-sm text-slate-900 group-hover:text-white">Presentasi Visual</div>
-            <p class="text-[11px] text-slate-600 group-hover:text-amber-100 mt-1">Slide siap tayang dengan transisi animasi &amp; gambar tiap topik.</p>
+            <div class="font-bold text-sm text-slate-900 group-hover:text-white">PPT Materi Lengkap</div>
+            <p class="text-[11px] text-slate-600 group-hover:text-amber-100 mt-1">9 slide terstruktur dengan poin mendalam, kotak sorotan &amp; gambar topik.</p>
           </button>
 
-          <!-- DOCX -->
           <button onclick="downloadDOCX()" class="group p-4 rounded-xl border-2 border-blue-200 bg-blue-50/60 hover:bg-blue-600 hover:border-blue-600 text-left transition">
             <div class="flex items-center justify-between mb-1.5">
               <span class="px-2 py-0.5 rounded bg-blue-600 group-hover:bg-white text-white group-hover:text-blue-600 text-[10px] font-extrabold uppercase">Word (.docx)</span>
@@ -212,10 +203,10 @@
       <div class="glass-card rounded-2xl p-5 sm:p-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
           <h3 class="font-bold text-sm text-slate-800">Pratinjau Struktur Materi (Dapat Diedit Sebelum Unduh)</h3>
-          <span id="slideCountBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">8 Slide PPT</span>
+          <span id="slideCountBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">9 Slide PPT</span>
         </div>
 
-        <div id="previewContainer" class="space-y-4 max-h-[620px] overflow-y-auto pr-1 text-sm">
+        <div id="previewContainer" class="space-y-4 max-h-[640px] overflow-y-auto pr-1 text-sm">
           <!-- Populated dynamically -->
         </div>
       </div>
@@ -231,7 +222,7 @@
         <button onclick="closeApiModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        Masukkan Google Gemini API Key Anda untuk mengaktifkan generasi otomatis sekali klik. Key disimpan secara lokal di browser Anda dan tidak dikirim ke server mana pun selain Google API.
+        Masukkan Google Gemini API Key Anda untuk mengaktifkan generasi otomatis sekali klik. Key disimpan secara lokal di browser Anda.
       </p>
       <div>
         <label class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key</label>
@@ -249,7 +240,7 @@
 
   <script>
     // ==========================================
-    // 1. STATE & DEFAULT SAMPLE DATA
+    // 1. STATE & RICH DEFAULT DATA (MULTI-CHAPTER BOOK + 9 COMPLETE SLIDES)
     // ==========================================
     const THEMES = {
       navy:    { primary: [23, 37, 84],   secondary: [37, 99, 235],  accent: [219, 234, 254], hexP: "172554", hexS: "2563EB", hexA: "DBEAFE" },
@@ -260,123 +251,206 @@
 
     let currentData = {
       judulBuku: "Hukum Kirchhoff dan Analisis Rangkaian Listrik Searah",
-      subjudul: "Bahan Ajar Interaktif, Ringkasan Konsep & Lembar Kerja Peserta Didik",
+      subjudul: "Buku Ajar Lengkap, Pendalaman Konsep, Ringkasan Materi & Lembar Kerja Peserta Didik",
       tujuanPembelajaran: [
-        "Menjelaskan konsep Hukum I Kirchhoff (kekekalan muatan) dan Hukum II Kirchhoff (kekekalan energi) pada rangkaian listrik.",
-        "Menghitung kuat arus cabang dan beda potensial pada rangkaian majemuk satu maupun dua loop.",
-        "Menganalisis penerapan rangkaian pembagi arus dan tegangan dalam perangkat elektronik sehari-hari."
+        "Menjelaskan konsep Hukum I Kirchhoff (kekekalan muatan) dan Hukum II Kirchhoff (kekekalan energi) pada rangkaian listrik majemuk secara tepat.",
+        "Mengidentifikasi titik percabangan (simpul) dan lintasan tertutup (loop) pada berbagai konfigurasi rangkaian arus searah.",
+        "Menyusun persamaan matematis dan menghitung kuat arus cabang serta beda potensial pada rangkaian satu maupun dua loop.",
+        "Menganalisis penerapan rangkaian paralel, pembagi tegangan, dan keamanan instalasi listrik dalam kehidupan sehari-hari."
       ],
-      pendahuluan: "Dalam kehidupan sehari-hari, jaringan kelistrikan rumah tangga maupun perangkat elektronik modern tidak hanya tersusun atas satu jalur sederhana, melainkan terdiri atas banyak percabangan dan sumber tegangan. Untuk menganalisis besar arus listrik dan tegangan pada setiap titik rangkaian kompleks tersebut, diperlukan aturan dasar yang dirumuskan oleh Gustav Robert Kirchhoff pada tahun 1845.",
+      pendahuluan: "Dalam kehidupan modern, hampir seluruh perangkat elektronik dan sistem kelistrikan rumah tangga tidak tersusun atas satu jalur tunggal yang sederhana. Lampu penerangan, stopkontak, pengisi daya gawai, hingga papan sirkuit elektronik bekerja secara bersamaan melalui banyak percabangan dan sumber tegangan.\n\nKetika rangkaian memiliki lebih dari satu cabang atau lebih dari satu sumber gaya gerak listrik (GGL), penyederhanaan seri-paralel sederhana sering kali tidak cukup. Oleh karena itu, Gustav Robert Kirchhoff pada tahun 1845 merumuskan dua hukum fundamental yang menjadi tulang punggung analisis rangkaian listrik arus searah (DC) hingga saat ini.",
       babMateri: [
         {
           judulSubbab: "1. Hukum I Kirchhoff (Hukum Arus / KCL)",
-          uraian: "Hukum I Kirchhoff menyatakan bahwa jumlah aljabar kuat arus listrik yang masuk ke suatu titik percabangan sama dengan jumlah kuat arus listrik yang keluar dari titik percabangan tersebut. Prinsip ini merupakan perwujudan dari hukum kekekalan muatan listrik, di mana tidak ada muatan yang menumpuk ataupun hilang di titik simpul rangkaian.\n\nSecara matematis dirumuskan sebagai: Sigma I_masuk = Sigma I_keluar. Jika arus masuk pada simpul bernilai 5 A dan terbagi menjadi dua cabang dengan cabang pertama sebesar 2 A, maka arus pada cabang kedua pasti sebesar 3 A.",
-          contohKasus: "Contoh Penerapan: Pada stopkontak paralel di rumah, arus utama dari MCB terbagi menuju lampu, televisi, dan pengisi daya ponsel sesuai hambatan masing-masing perangkat."
+          uraian: "Hukum I Kirchhoff atau Kirchhoff's Current Law (KCL) menyatakan bahwa jumlah aljabar kuat arus listrik yang masuk ke suatu titik percabangan (simpul/node) sama dengan jumlah kuat arus listrik yang keluar dari titik percabangan tersebut.\n\nSecara fisis, hukum ini merupakan konsekuensi langsung dari hukum kekekalan muatan listrik. Muatan listrik tidak dapat diciptakan maupun dimusnahkan, dan pada kondisi tunak (steady state) tidak ada penumpukan muatan berlebih pada titik percabangan konduktor.\n\nSecara matematis dituliskan sebagai Sigma I_masuk = Sigma I_keluar, atau Sigma I = 0 dengan kesepakatan arus masuk bertanda positif dan arus keluar bertanda negatif.",
+          contohKasus: "Contoh Soal 1: Pada sebuah titik simpul terdapat arus masuk I1 = 7 A dan I2 = 3,5 A, serta arus keluar I3 = 4 A. Berapakah besar arus keluar I4? Jawab: I1 + I2 = I3 + I4 -> 10,5 = 4 + I4 -> I4 = 6,5 Ampere.",
+          catatanPenting: "Miskonsepsi umum: Menganggap arus listrik 'berkurang' setelah melewati satu beban. Yang berubah saat melewati hambatan adalah potensial listriknya, sedangkan jumlah muatan yang mengalir per detik tetap terjaga sesuai cabang."
         },
         {
           judulSubbab: "2. Hukum II Kirchhoff (Hukum Tegangan / KVL)",
-          uraian: "Hukum II Kirchhoff menyatakan bahwa di dalam sebuah rangkaian tertutup (loop), jumlah aljabar gaya gerak listrik (GGL) sumber tegangan dengan penurunan tegangan (I x R) sama dengan nol. Hukum ini berakar pada hukum kekekalan energi listrik.\n\nAturan perjanjian tanda loop: (a) Tentukan arah loop (searah atau berlawanan jarum jam). (b) Jika arah loop menelusuri sumber tegangan dari kutub negatif ke positif, GGL bertanda positif (+E), dan sebaliknya. (c) Jika arah arus searah dengan arah loop, hasil kali I.R bertanda positif (+I.R).",
-          contohKasus: "Langkah Penyelesaian 2 Loop: Tentukan arus tiap cabang, buat persamaan KCL di titik simpul, susun dua persamaan KVL pada masing-masing loop tertutup, lalu selesaikan dengan metode eliminasi atau substitusi."
+          uraian: "Hukum II Kirchhoff atau Kirchhoff's Voltage Law (KVL) menyatakan bahwa dalam setiap lintasan tertutup (loop) pada suatu rangkaian listrik, jumlah aljabar gaya gerak listrik (GGL) dan penurunan tegangan (I x R) sama dengan nol.\n\nHukum ini mencerminkan hukum kekekalan energi: apabila sebuah muatan uji bergerak mengelilingi satu lintasan tertutup dan kembali ke titik awalnya, maka perubahan energi potensial listrik totalnya harus sama dengan nol.\n\nAgar perhitungan konsisten, tetapkan arah loop (searah atau berlawanan arah jarum jam), lalu terapkan aturan tanda pada sumber tegangan (E) dan hambatan (I.R) secara seragam di sepanjang loop tersebut.",
+          contohKasus: "Contoh Soal 2: Suatu loop tunggal memiliki baterai E = 12 V (hambatan dalam diabaikan) dan hambatan total R = 6 Ohm. Berdasarkan Sigma E + Sigma (I.R) = 0, maka -12 + 6I = 0 sehingga I = 2 Ampere.",
+          catatanPenting: "Aturan tanda praktis: Jika arah penelusuran loop melintasi kutub negatif menuju kutub positif baterai, gunakan +E; jika dari positif ke negatif, gunakan -E. Jika arah loop searah arus, gunakan +I.R; jika berlawanan arah arus, gunakan -I.R."
+        },
+        {
+          judulSubbab: "3. Analisis Rangkaian Satu Loop dan Dua Loop",
+          uraian: "Rangkaian satu loop memiliki satu jalur tertutup tunggal sehingga kuat arus di setiap komponennya sama besar. Penyelesaiannya cukup menggunakan satu persamaan KVL untuk menentukan arus, lalu beda potensial antar dua titik dihitung dengan menjumlahkan perubahan potensial sepanjang jalur di antara kedua titik tersebut.\n\nSementara itu, rangkaian dua loop memiliki dua lintasan tertutup yang saling berbagi cabang bersama. Langkah sistematisnya meliputi: (1) memberi nama arus pada tiap cabang, (2) menerapkan KCL pada titik simpul untuk mengurangi jumlah variabel yang tidak diketahui, dan (3) menerapkan KVL pada loop 1 dan loop 2 untuk memperoleh sistem persamaan linear.",
+          contohKasus: "Strategi 2 Loop: Jika cabang tengah memiliki arus I3 yang merupakan gabungan I1 dan I2, substitusikan hubungan I3 = I1 + I2 ke persamaan loop agar lebih cepat diselesaikan dengan eliminasi.",
+          catatanPenting: "Apabila hasil perhitungan kuat arus bernilai negatif (-), artinya arah arus sebenarnya berlawanan dengan arah asumsi awal yang digambar, namun besar magnitudo arusnya tetap sama."
+        },
+        {
+          judulSubbab: "4. Penerapan pada Sistem Kelistrikan & Keselamatan",
+          uraian: "Prinsip Hukum Kirchhoff banyak diterapkan pada perancangan pembagi tegangan (voltage divider) pada sensor elektronika, jaringan distribusi listrik paralel, serta pengamanan beban berlebih menggunakan sekring atau MCB.\n\nPada instalasi rumah tangga, beban disusun paralel agar setiap alat memperoleh tegangan nominal yang sama (sekitar 220 V) dan dapat dioperasikan secara mandiri tanpa mematikan alat lain.",
+          contohKasus: "Aplikasi Keselamatan: Jika terlalu banyak perangkat berdaya besar dinyalakan serentak pada satu jalur cabang paralel, total arus masuk melebihi batas aman kabel sehingga MCB memutus aliran untuk mencegah panas berlebih.",
+          catatanPenting: "Selalu perhatikan batas kapasitas arus kabel dan pemutus sirkuit (MCB) saat menambahkan beban listrik pada rangkaian paralel."
         }
       ],
       ringkasanMateri: [
-        "Hukum I Kirchhoff (KCL): Jumlah arus masuk titik cabang = Jumlah arus keluar titik cabang (Kekekalan Muatan).",
-        "Hukum II Kirchhoff (KVL): Jumlah aljabar tegangan dalam satu lintasan tertutup (loop) selalu sama dengan nol (Kekekalan Energi).",
-        "Perjanjian tanda GGL: Negatif ke positif bernilai (+), positif ke negatif bernilai (-).",
-        "Perjanjian tanda I.R: Searah loop bernilai (+), berlawanan arah loop bernilai (-)."
+        "Hukum I Kirchhoff (KCL): Jumlah kuat arus yang masuk ke titik cabang sama dengan jumlah kuat arus yang keluar (Sigma I_masuk = Sigma I_keluar) berdasarkan kekekalan muatan.",
+        "Hukum II Kirchhoff (KVL): Jumlah aljabar GGL dan penurunan potensial dalam satu loop tertutup sama dengan nol (Sigma E + Sigma I.R = 0) berdasarkan kekekalan energi.",
+        "Rangkaian satu loop diselesaikan dengan satu persamaan loop, sedangkan rangkaian dua loop menggunakan kombinasi KCL dan persamaan pada tiap loop.",
+        "Tanda negatif pada nilai arus hasil perhitungan menunjukkan arah arus sebenarnya berlawanan dari arah yang diasumsikan di awal.",
+        "Instalasi paralel memungkinkan tiap cabang bekerja mandiri dengan tegangan stabil namun menuntut pengawasan total arus cabang."
+      ],
+      glosarium: [
+        { istilah: "Titik Simpul (Node)", arti: "Titik pertemuan tiga atau lebih penghantar tempat arus listrik bercabang atau bergabung." },
+        { istilah: "Loop", arti: "Lintasan tertutup pada suatu rangkaian listrik yang bermula dan berakhir pada titik yang sama." },
+        { istilah: "Gaya Gerak Listrik (GGL / E)", arti: "Beda potensial antara kutub-kutub sumber tegangan ketika tidak ada arus yang mengalir." },
+        { istilah: "Penurunan Tegangan (IR)", arti: "Selisih potensial listrik yang terjadi ketika arus melewati komponen hambatan listrik." }
       ],
       lkpd: {
-        judulLkpd: "LKPD Eksplorasi Rangkaian Percabangan & Loop Listrik",
+        judulLkpd: "LKPD Eksplorasi Hukum Kirchhoff & Rangkaian Majemuk",
         petunjuk: [
-          "Bacalah ringkasan materi dan diskusikan setiap permasalahan bersama anggota kelompok (3-4 siswa).",
-          "Tuliskan langkah perhitungan secara sistematis beserta satuan SI yang tepat.",
-          "Presentasikan hasil diskusi kelompok di depan kelas."
+          "Bentuk kelompok beranggotakan 3–4 orang dan baca uraian konsep sebelum mulai berdiskusi.",
+          "Tuliskan rumus, langkah substitusi/eliminasi, serta satuan SI pada setiap jawaban.",
+          "Bandingkan hasil perhitungan kelompok Anda dengan kelompok lain saat sesi presentasi kelas."
         ],
         soalAktivitas: [
           {
             nomor: 1,
-            pertanyaan: "Pada suatu titik simpul rangkaian listrik terdapat empat kawat penghantar. Kawat A membawa arus masuk 6 A, kawat B membawa arus masuk 2,5 A, dan kawat C membawa arus keluar 4 A. Tentukan besar dan arah arus pada kawat D!",
-            kunciJawaban: "I_masuk = I_keluar -> 6 + 2,5 = 4 + I_D -> 8,5 = 4 + I_D -> I_D = 4,5 A (arah keluar dari titik simpul)."
+            pertanyaan: "Pada suatu titik percabangan, arus masuk masing-masing sebesar 4,5 A dan 3,0 A. Arus keluar terbagi menjadi dua cabang, di mana cabang pertama sebesar 2,5 A. Tentukan besar kuat arus pada cabang kedua dan jelaskan prinsip kekekalan yang mendasarinya!",
+            kunciJawaban: "I_masuk = 4,5 + 3,0 = 7,5 A. I_keluar 2 = 7,5 - 2,5 = 5,0 A. Didasarkan pada hukum kekekalan muatan listrik (Hukum I Kirchhoff)."
           },
           {
             nomor: 2,
-            pertanyaan: "Sebuah rangkaian satu loop terdiri atas sumber tegangan E1 = 12 V dan E2 = 4 V yang dipasang berlawanan kutub, serta dua hambatan seri R1 = 3 Ohm dan R2 = 5 Ohm. Hitung kuat arus yang mengalir dalam rangkaian!",
-            kunciJawaban: "Sigma E + Sigma (I.R) = 0 -> (-12 + 4) + I(3 + 5) = 0 -> -8 + 8I = 0 -> I = 1 Ampere."
+            pertanyaan: "Sebuah rangkaian satu loop terdiri atas sumber tegangan E1 = 18 V dan E2 = 6 V (dipasang berlawanan arah kutub) serta hambatan R1 = 4 Ohm dan R2 = 8 Ohm. Hitunglah besar kuat arus yang mengalir dalam rangkaian!",
+            kunciJawaban: "Sigma E + Sigma (I.R) = 0 -> (18 - 6) + I(4 + 8) = 0 -> 12 + 12I = 0 -> I = 1,0 A."
           },
           {
             nomor: 3,
-            pertanyaan: "Mengapa instalasi listrik di ruang kelas dan rumah tangga dipasang secara paralel menggunakan prinsip percabangan arus dibandingkan rangkaian seri? Jelaskan dari aspek tegangan dan keamanan!",
-            kunciJawaban: "Pada rangkaian paralel tiap cabang mendapat tegangan penuh yang sama (220 V) dan jika satu lampu padam/rusak, cabang lain tetap menyala normal."
+            pertanyaan: "Mengapa pada rangkaian dua loop, persamaan titik percabangan (KCL) sangat membantu sebelum menyelesaikan persamaan loop (KVL)? Jelaskan langkahnya secara singkat!",
+            kunciJawaban: "Karena KCL menghubungkan arus antar cabang sehingga jumlah variabel tidak diketahui berkurang dan sistem persamaan loop lebih mudah diselesaikan."
+          },
+          {
+            nomor: 4,
+            pertanyaan: "Analisislah apa yang terjadi jika sebuah stopkontak cabang di ruang kelas dipasangi terlalu banyak perangkat elektronik secara paralel tanpa memperhatikan kapasitas arus pengaman (MCB)!",
+            kunciJawaban: "Total arus pada jalur utama meningkat seiring bertambahnya cabang paralel; jika melampaui batas nominal MCB, MCB akan trip/memutus arus untuk mencegah overheating dan risiko korsleting."
           }
         ]
       },
       slides: [
         {
-          judulSlide: "Hukum Kirchhoff & Rangkaian Listrik",
+          judulSlide: "Hukum Kirchhoff & Rangkaian Listrik Searah",
+          subtopik: "Pengantar Analisis Rangkaian Majemuk (DC)",
           poin: [
-            "Menganalisis arus pada titik percabangan rangkaian",
-            "Menghitung tegangan pada lintasan tertutup (loop)",
-            "Aplikasi nyata pada instalasi listrik modern"
+            "Mengapa rangkaian bercabang tidak cukup dianalisis dengan rumus seri-paralel sederhana?",
+            "Peran Hukum I Kirchhoff (KCL) dan Hukum II Kirchhoff (KVL) dalam rekayasa listrik",
+            "Keterkaitan konsep dengan instalasi listrik dan perangkat elektronik sehari-hari"
           ],
-          catatanVisual: "physics electrical circuit board glowing blue schematic",
-          catatanPresenter: "Mulai dengan pertanyaan pemantik tentang mengapa lampu rumah tidak ikut mati saat satu lampu dilepas."
+          kotakSorotan: "Tokoh: Gustav Robert Kirchhoff (1845) — Fondasi analisis rangkaian arus searah modern.",
+          catatanVisual: "electrical circuit board glowing blue schematic",
+          catatanPresenter: "Buka pembelajaran dengan mengaitkan rangkaian lampu/stopkontak di kelas dengan konsep percabangan arus."
         },
         {
-          judulSlide: "Tujuan Pembelajaran Hari Ini",
+          judulSlide: "Tujuan Pembelajaran",
+          subtopik: "Target Kompetensi Peserta Didik",
           poin: [
-            "Memahami prinsip kekekalan muatan & energi dalam rangkaian",
-            "Terampil menerapkan Hukum I dan II Kirchhoff",
-            "Menyelesaikan studi kasus rangkaian majemuk melalui LKPD"
+            "Memahami Hukum I Kirchhoff sebagai perwujudan hukum kekekalan muatan listrik",
+            "Memahami Hukum II Kirchhoff sebagai perwujudan hukum kekekalan energi listrik",
+            "Menyusun persamaan dan menghitung arus/tegangan pada rangkaian satu dan dua loop",
+            "Menganalisis penerapan rangkaian paralel serta aspek keselamatan kelistrikan"
           ],
+          kotakSorotan: "Fokus Capaian: Pemahaman konseptual, ketelitian matematis, dan penalaran aplikasi nyata.",
           catatanVisual: "science classroom laboratory students experiment electricity",
-          catatanPresenter: "Sampaikan target kompetensi dan pembagian kelompok LKPD."
+          catatanPresenter: "Jelaskan alur belajar hari ini mulai dari konsep dasar, contoh soal, hingga kerja kelompok LKPD."
         },
         {
-          judulSlide: "Hukum I Kirchhoff (Aturan Titik Simpul)",
+          judulSlide: "Hukum I Kirchhoff (Aturan Titik Simpul / KCL)",
+          subtopik: "Prinsip Kekekalan Muatan Listrik",
           poin: [
-            "Jumlah arus masuk = Jumlah arus keluar (Sigma I_in = Sigma I_out)",
-            "Berlandaskan Hukum Kekekalan Muatan Listrik",
-            "Tidak ada muatan yang tertimbun di titik percabangan"
+            "Jumlah kuat arus yang masuk ke titik percabangan sama dengan jumlah kuat arus yang keluar",
+            "Persamaan utama: Sigma I_masuk = Sigma I_keluar (atau Sigma I = 0)",
+            "Muatan listrik tidak menumpuk maupun hilang di titik simpul rangkaian",
+            "Membantu menyederhanakan hubungan antar arus cabang pada rangkaian majemuk"
           ],
+          kotakSorotan: "Rumus Cepat: Jika I_in = 7,5 A dan I_out1 = 2,5 A, maka I_out2 = 5,0 A.",
           catatanVisual: "electric current flow arrows diagram technology",
-          catatanPresenter: "Gambarkan analogi aliran air pada pipa bercabang."
+          catatanPresenter: "Gunakan analogi aliran air pada pipa bercabang agar siswa mudah membayangkan."
         },
         {
-          judulSlide: "Hukum II Kirchhoff (Aturan Loop Tertutup)",
+          judulSlide: "Hukum II Kirchhoff (Aturan Loop Tertutup / KVL)",
+          subtopik: "Prinsip Kekekalan Energi Listrik",
           poin: [
-            "Sigma E + Sigma (I . R) = 0 dalam satu lintasan tertutup",
-            "Berlandaskan Hukum Kekekalan Energi Listrik",
-            "Perhatikan perjanjian tanda kutub baterai & arah loop"
+            "Dalam satu lintasan tertutup (loop), jumlah aljabar GGL dan penurunan tegangan sama dengan nol",
+            "Persamaan utama: Sigma E + Sigma (I . R) = 0",
+            "Energi listrik yang diberikan sumber tegangan habis terpakai pada komponen rangkaian",
+            "Memerlukan penetapan arah loop dan konsistensi aturan tanda sepanjang lintasan"
           ],
+          kotakSorotan: "Perjanjian Tanda: Dari (-) ke (+) baterai = +E; searah loop pada resistor = +I.R.",
           catatanVisual: "electronic battery resistor circuit voltage meter",
-          catatanPresenter: "Tekankan aturan tanda positif dan negatif saat menelusuri loop."
+          catatanPresenter: "Tekankan bahwa konsistensi tanda di awal sangat menentukan ketepatan hasil akhir."
         },
         {
-          judulSlide: "Contoh Penyelesaian Cepat",
+          judulSlide: "Strategi Rangkaian Satu Loop & Dua Loop",
+          subtopik: "Langkah Sistematis Penyelesaian Soal",
           poin: [
-            "Langkah 1: Tetapkan arah arus dan arah putaran loop",
-            "Langkah 2: Susun persamaan aljabar KCL & KVL",
-            "Langkah 3: Hitung nilai arus (jika negatif, arah arus terbalik)"
+            "Rangkaian 1 Loop: satu jalur tertutup, cukup gunakan satu persamaan loop (Sigma E + Sigma I.R = 0)",
+            "Rangkaian 2 Loop: tentukan arus tiap cabang, buat persamaan simpul (KCL), lalu susun persamaan loop 1 & 2",
+            "Selesaikan sistem persamaan menggunakan metode substitusi atau eliminasi",
+            "Periksa tanda hasil arus: tanda minus (-) berarti arah arus berlawanan dari asumsi awal"
           ],
+          kotakSorotan: "Tips Anti-Keliru: Tuliskan satuan (Ampere, Volt, Ohm) di setiap langkah perhitungan.",
           catatanVisual: "mathematics physics formula chalkboard calculation",
-          catatanPresenter: "Bahas satu contoh soal numerik secara bertahap."
+          catatanPresenter: "Tunjukkan langkah demi langkah bagaimana menyusun persamaan tanpa terburu-buru."
         },
         {
-          judulSlide: "Aktivitas Kelompok & LKPD",
+          judulSlide: "Contoh Analisis Kasus Rangkaian",
+          subtopik: "Dari Konsep ke Perhitungan Nyata",
           poin: [
-            "Kerjakan 3 studi kasus pada lembar LKPD yang dibagikan",
-            "Diskusikan langkah matematis dan analisis penerapannya",
-            "Siapkan perwakilan kelompok untuk presentasi 3 menit"
+            "Kasus KCL: Arus masuk 4,5 A + 3,0 A = 7,5 A; jika satu cabang keluar 2,5 A, cabang lain 5,0 A",
+            "Kasus KVL: Dua sumber tegangan berlawanan kutub saling mengurangi nilai GGL efektifnya",
+            "Cek kembali apakah nilai arus yang diperoleh masuk akal secara fisis",
+            "Hubungkan hasil perhitungan dengan tegangan yang diterima tiap beban"
           ],
+          kotakSorotan: "Evaluasi Mandiri: Selalu cek ulang apakah jumlah arus masuk sudah setara dengan arus keluar.",
+          catatanVisual: "engineering circuit multimeter testing laboratory",
+          catatanPresenter: "Ajak siswa menebak hasil terlebih dahulu sebelum menuliskan persamaan aljabar."
+        },
+        {
+          judulSlide: "Penerapan & Keselamatan Kelistrikan",
+          subtopik: "Relevansi dalam Kehidupan Sehari-hari",
+          poin: [
+            "Rangkaian paralel pada rumah/sekolah menjaga tegangan tetap seragam dan tiap alat bisa dinyalakan terpisah",
+            "Rangkaian pembagi tegangan digunakan pada berbagai rangkaian sensor dan kontrol elektronik",
+            "Beban berlebih pada cabang paralel meningkatkan total arus dan memicu pengaman MCB",
+            "Penggunaan perangkat sesuai kapasitas daya mencegah panas berlebih dan korsleting"
+          ],
+          kotakSorotan: "Keselamatan: Jangan menumpuk terlalu banyak alat berdaya tinggi pada satu stopkontak cabang.",
+          catatanVisual: "modern smart home electrical panel safety",
+          catatanPresenter: "Hubungkan materi fisika dengan kebiasaan aman menggunakan listrik di rumah."
+        },
+        {
+          judulSlide: "Ringkasan Materi Inti",
+          subtopik: "Poin Kunci yang Wajib Dikuasai",
+          poin: [
+            "Hukum I Kirchhoff: Sigma I_masuk = Sigma I_keluar (kekekalan muatan listrik)",
+            "Hukum II Kirchhoff: Sigma E + Sigma (I.R) = 0 dalam satu loop tertutup (kekekalan energi)",
+            "Rangkaian majemuk dipecahkan dengan menggabungkan aturan simpul dan aturan loop",
+            "Penerapan tepat mendukung efisiensi dan keamanan sistem kelistrikan"
+          ],
+          kotakSorotan: "Ingat: Muatan kekal di simpul, energi total kekal dalam satu putaran loop.",
+          catatanVisual: "study notes summary checklist notebook",
+          catatanPresenter: "Minta beberapa siswa menyebutkan satu poin terpenting yang baru dipahami."
+        },
+        {
+          judulSlide: "Aktivitas Kelompok & Instruksi LKPD",
+          subtopik: "Saatnya Berkolaborasi & Berdiskusi",
+          poin: [
+            "Diskusikan 4 soal/studi kasus pada LKPD bersama anggota kelompok masing-masing",
+            "Tuliskan langkah penyelesaian lengkap beserta alasan konseptualnya",
+            "Siapkan presentasi singkat untuk membandingkan jawaban antar kelompok",
+            "Catat pertanyaan yang masih membingungkan untuk dibahas bersama guru"
+          ],
+          kotakSorotan: "Waktu Diskusi: Kerjakan secara aktif, teliti, dan saling melengkapi dalam kelompok.",
           catatanVisual: "teamwork students discussing notebook study",
-          catatanPresenter: "Bagikan file Word/PDF LKPD dan pantau diskusi tiap kelompok."
+          catatanPresenter: "Arahkan siswa membuka LKPD dan berkeliling membimbing kelompok yang kesulitan."
         }
       ],
       daftarPustaka: [
         "Giancoli, Douglas C. (2014). Fisika: Prinsip dan Aplikasi (Edisi Ketujuh). Jakarta: Erlangga.",
         "Halliday, D., Resnick, R., & Walker, J. (2018). Fundamentals of Physics (11th Edition). New York: John Wiley & Sons.",
-        "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). Buku Panduan Guru dan Siswa Fisika SMA Kelas XI Kurikulum Merdeka. Jakarta: Kemendikbudristek.",
-        "Tipler, Paul A. & Mosca, Gene. (2008). Physics for Scientists and Engineers (6th Edition). New York: W.H. Freeman and Company."
+        "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2022). Buku Panduan Guru dan Siswa Fisika SMA/MA Kurikulum Merdeka. Jakarta: Kemendikbudristek.",
+        "Serway, Raymond A., & Jewett, John W. (2018). Physics for Scientists and Engineers (10th Edition). Boston: Cengage Learning."
       ]
     };
 
@@ -416,7 +490,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 3200);
+      setTimeout(() => t.classList.add("hidden"), 3400);
     }
 
     function switchMode(mode) {
@@ -471,78 +545,96 @@
     }
 
     // ==========================================
-    // 3. AI PROMPT & GENERATION (AUTO + FREE)
+    // 3. MASTER PROMPT FOR THICK BOOK & COMPLETE PPT
     // ==========================================
     function buildMasterPrompt() {
       const mapel = document.getElementById("inpMapel").value.trim() || "Umum";
       const kelas = document.getElementById("inpKelas").value.trim() || "SMA/SMK";
       const kurikulum = document.getElementById("inpKurikulum").value;
       const topik = document.getElementById("inpTopik").value.trim();
-      const catatan = document.getElementById("inpCatatan").value.trim() || "Sajikan materi yang jelas, sistematis, komunikatif, dan mudah dipahami siswa.";
+      const catatan = document.getElementById("inpCatatan").value.trim() || "Sajikan materi yang mendalam, rinci, sistematis, dan mudah dipahami siswa.";
 
       return `Anda adalah pakar pengembang kurikulum dan penulis buku ajar profesional Indonesia.
-Buatkan paket perangkat ajar lengkap dalam format JSON MURNI (tanpa teks pembuka/penutup, tanpa markdown \`\`\`json) untuk:
+Buatkan paket perangkat ajar yang MENDALAM, PANJANG, dan LENGKAP dalam format JSON MURNI (tanpa teks pembuka/penutup, tanpa markdown \`\`\`json) untuk:
 - Mata Pelajaran: ${mapel}
 - Kelas/Fase: ${kelas}
 - Kurikulum/Pendekatan: ${kurikulum}
 - Topik Materi: ${topik}
 - Permintaan Khusus Guru: ${catatan}
 
-Gunakan struktur JSON PERSIS seperti skema berikut:
+Gunakan struktur JSON PERSIS seperti skema berikut (buat setiap uraian dan slide cukup rinci agar buku tebal dan presentasi lengkap):
 {
-  "judulBuku": "Judul Buku Ajar yang Menarik & Akademis",
-  "subjudul": "Subjudul singkat buku ajar",
-  "tujuanPembelajaran": ["Tujuan 1", "Tujuan 2", "Tujuan 3"],
-  "pendahuluan": "Paragraf pengantar kontekstual yang menghubungkan materi dengan kehidupan nyata (2 paragraf).",
+  "judulBuku": "Judul Buku Ajar yang Jelas & Akademis",
+  "subjudul": "Subjudul lengkap buku ajar",
+  "tujuanPembelajaran": ["Tujuan 1", "Tujuan 2", "Tujuan 3", "Tujuan 4"],
+  "pendahuluan": "Uraian pendahuluan 2 paragraf yang luas, menarik, dan kontekstual.",
   "babMateri": [
     {
       "judulSubbab": "1. Subbab Pertama",
-      "uraian": "Penjelasan konsep secara mendalam, jelas, dan sistematis dalam 2-3 paragraf.",
-      "contohKasus": "Contoh penerapan nyata atau contoh soal beserta pembahasannya."
+      "uraian": "Uraian mendalam 3 paragraf lengkap tentang konsep dasar, prinsip, dan mekanismenya.",
+      "contohKasus": "Contoh soal atau studi kasus lengkap beserta langkah penyelesaiannya.",
+      "catatanPenting": "Catatan penting atau miskonsepsi yang sering terjadi pada siswa."
     },
     {
       "judulSubbab": "2. Subbab Kedua",
-      "uraian": "Penjelasan konsep lanjutan secara mendalam dalam 2-3 paragraf.",
-      "contohKasus": "Contoh penerapan nyata atau contoh soal beserta pembahasannya."
+      "uraian": "Uraian mendalam 3 paragraf lengkap tentang komponen/aturan/tahapan utama.",
+      "contohKasus": "Contoh penerapan atau analisis kasus lengkap.",
+      "catatanPenting": "Tips atau hal krusial yang perlu diperhatikan."
     },
     {
       "judulSubbab": "3. Subbab Ketiga",
-      "uraian": "Analisis atau pendalaman aplikasi materi dalam 2-3 paragraf.",
-      "contohKasus": "Studi kasus singkat yang relevan."
+      "uraian": "Uraian mendalam 3 paragraf tentang pendalaman, variasi kasus, atau hubungan antar konsep.",
+      "contohKasus": "Studi kasus analitis lengkap.",
+      "catatanPenting": "Catatan evaluasi atau penguatan konsep."
+    },
+    {
+      "judulSubbab": "4. Subbab Keempat",
+      "uraian": "Uraian mendalam 3 paragraf tentang aplikasi kehidupan nyata, evaluasi, atau pengembangan lanjutan.",
+      "contohKasus": "Contoh penerapan kontekstual di dunia nyata.",
+      "catatanPenting": "Pesan etika, ketelitian, atau keselamatan/kualitas sesuai mapel."
     }
   ],
   "ringkasanMateri": [
-    "Poin ringkasan inti 1",
-    "Poin ringkasan inti 2",
-    "Poin ringkasan inti 3",
-    "Poin ringkasan inti 4",
-    "Poin ringkasan inti 5"
+    "Ringkasan poin 1 yang padat & jelas",
+    "Ringkasan poin 2 yang padat & jelas",
+    "Ringkasan poin 3 yang padat & jelas",
+    "Ringkasan poin 4 yang padat & jelas",
+    "Ringkasan poin 5 yang padat & jelas"
+  ],
+  "glosarium": [
+    { "istilah": "Istilah Kunci 1", "arti": "Definisi jelas dan mudah dipahami siswa" },
+    { "istilah": "Istilah Kunci 2", "arti": "Definisi jelas dan mudah dipahami siswa" },
+    { "istilah": "Istilah Kunci 3", "arti": "Definisi jelas dan mudah dipahami siswa" },
+    { "istilah": "Istilah Kunci 4", "arti": "Definisi jelas dan mudah dipahami siswa" }
   ],
   "lkpd": {
     "judulLkpd": "Judul Lembar Kerja Peserta Didik",
-    "petunjuk": ["Petunjuk kerja 1", "Petunjuk kerja 2", "Petunjuk kerja 3"],
+    "petunjuk": ["Petunjuk 1", "Petunjuk 2", "Petunjuk 3"],
     "soalAktivitas": [
-      { "nomor": 1, "pertanyaan": "Pertanyaan analisis/pemahaman 1", "kunciJawaban": "Pembahasan & kunci jawaban 1" },
-      { "nomor": 2, "pertanyaan": "Pertanyaan studi kasus/hitungan 2", "kunciJawaban": "Pembahasan & kunci jawaban 2" },
-      { "nomor": 3, "pertanyaan": "Pertanyaan HOTS / evaluasi 3", "kunciJawaban": "Pembahasan & kunci jawaban 3" },
-      { "nomor": 4, "pertanyaan": "Pertanyaan refleksi / penerapan 4", "kunciJawaban": "Pembahasan & kunci jawaban 4" }
+      { "nomor": 1, "pertanyaan": "Soal pemahaman/analisis 1", "kunciJawaban": "Kunci jawaban & pembahasan 1" },
+      { "nomor": 2, "pertanyaan": "Soal penerapan/perhitungan/analisis 2", "kunciJawaban": "Kunci jawaban & pembahasan 2" },
+      { "nomor: 3, "pertanyaan": "Soal analisis mendalam/studi kasus 3", "kunciJawaban": "Kunci jawaban & pembahasan 3" },
+      { "nomor": 4, "pertanyaan": "Soal HOTS / aplikasi kehidupan nyata 4", "kunciJawaban": "Kunci jawaban & pembahasan 4" }
     ]
   },
   "slides": [
     {
-      "judulSlide": "Judul Slide 1 (Cover)",
-      "poin": ["Subjudul singkat", "Kompetensi inti", "Pertanyaan pemantik"],
-      "catatanVisual": "3-5 kata kunci bahasa Inggris untuk mencari gambar ilustrasi relevan",
-      "catatanPresenter": "Catatan singkat untuk guru saat menjelaskan slide ini"
+      "judulSlide": "Judul Slide",
+      "subtopik": "Subjudul singkat slide",
+      "poin": ["Poin materi lengkap 1", "Poin materi lengkap 2", "Poin materi lengkap 3", "Poin materi lengkap 4"],
+      "kotakSorotan": "Satu kalimat sorotan/rumus/kesimpulan penting untuk slide ini",
+      "catatanVisual": "3-5 kata kunci bahasa Inggris untuk ilustrasi slide",
+      "catatanPresenter": "Panduan singkat penyampaian bagi guru"
     }
   ],
   "daftarPustaka": [
-    "Referensi buku/sumber akademis 1 format APA",
-    "Referensi buku/sumber akademis 2 format APA",
-    "Referensi buku/sumber akademis 3 format APA"
+    "Referensi akademis/buku 1 format APA",
+    "Referensi akademis/buku 2 format APA",
+    "Referensi akademis/buku 3 format APA",
+    "Referensi akademis/buku 4 format APA"
   ]
 }
-Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep inti per subbab, contoh kasus, ringkasan, hingga instruksi LKPD. Pastikan semua tanda kutip di dalam string di-escape dengan benar agar JSON valid 100%.`;
+Wajib: buat array "slides" sebanyak 9 slide yang mencakup pembuka, tujuan, konsep inti tiap subbab, contoh/analisis kasus, penerapan nyata, ringkasan, dan instruksi LKPD. Pastikan JSON valid 100%.`;
     }
 
     function copyFreePrompt() {
@@ -552,15 +644,13 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         document.getElementById("inpTopik").focus();
         return;
       }
-      const prompt = buildMasterPrompt();
-      navigator.clipboard.writeText(prompt).then(() => {
-        showToast("Prompt berhasil disalin! Tempel ke Gemini/ChatGPT.");
+      navigator.clipboard.writeText(buildMasterPrompt()).then(() => {
+        showToast("Prompt lengkap disalin! Tempel ke Gemini/ChatGPT.");
       });
     }
 
     function cleanAndParseJSON(rawText) {
       let cleaned = rawText.trim();
-      // Remove markdown fences if present
       cleaned = cleaned.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
       const firstBrace = cleaned.indexOf("{");
       const lastBrace = cleaned.lastIndexOf("}");
@@ -579,7 +669,7 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       try {
         const parsed = cleanAndParseJSON(raw);
         validateAndApplyData(parsed);
-        showToast("JSON valid! Buku PDF, PPTX, dan Word siap diunduh.");
+        showToast("JSON valid! Buku tebal, PPT lengkap & Word siap diunduh.");
       } catch (err) {
         alert("Format JSON belum lengkap atau ada karakter yang terpotong:\n" + err.message);
       }
@@ -603,17 +693,17 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       const btn = document.getElementById("btnGenerateAuto");
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<span class="loader"></span><span>Menyusun Buku, Slide &amp; LKPD...</span>`;
+      btn.innerHTML = `<span class="loader"></span><span>Menyusun Buku Multi-Bab &amp; 9 Slide PPT...</span>`;
 
       try {
-        const prompt = buildMasterPrompt();
         const response = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
+            contents: [{ parts: [{ text: buildMasterPrompt() }] }],
             generationConfig: {
-              temperature: 0.5,
+              temperature: 0.55,
+              maxOutputTokens: 8192,
               responseMimeType: "application/json"
             }
           })
@@ -627,7 +717,7 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const parsed = cleanAndParseJSON(rawText);
         validateAndApplyData(parsed);
-        showToast("Berhasil! Semua file siap diunduh.");
+        showToast("Berhasil! Buku tebal, PPT lengkap & Word siap diunduh.");
       } catch (err) {
         alert("Terjadi kendala saat generate: " + err.message);
       } finally {
@@ -640,52 +730,50 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       if (!data.judulBuku || !data.babMateri || !data.lkpd) {
         throw new Error("Struktur JSON tidak lengkap.");
       }
+      data.glosarium = data.glosarium || [];
+      data.slides = data.slides || [];
+      data.daftarPustaka = data.daftarPustaka || [];
       currentData = data;
-      document.getElementById("statusBanner").textContent = `Materi aktif: "${data.judulBuku}" — Siap diunduh dalam 3 format.`;
+      document.getElementById("statusBanner").textContent = `Materi aktif: "${data.judulBuku}" (${data.babMateri.length} Subbab, ${(data.slides || []).length} Slide PPT).`;
       document.getElementById("statusBanner").className = "text-xs text-emerald-700 font-semibold mt-0.5";
       renderPreview();
     }
 
     // ==========================================
-    // 4. INTERACTIVE PREVIEW & INLINE EDITING
+    // 4. PREVIEW & EDITING
     // ==========================================
     function renderPreview() {
       const container = document.getElementById("previewContainer");
       document.getElementById("slideCountBadge").textContent = `${(currentData.slides || []).length} Slide PPT`;
 
-      let html = `
+      container.innerHTML = `
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Judul Buku &amp; Perangkat Ajar</div>
           <input type="text" value="${escapeHtml(currentData.judulBuku)}" onchange="currentData.judulBuku = this.value" class="w-full font-bold text-base text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5" />
           <input type="text" value="${escapeHtml(currentData.subjudul || '')}" onchange="currentData.subjudul = this.value" class="w-full text-xs text-slate-600 bg-white border border-slate-300 rounded-lg px-3 py-1.5" />
         </div>
 
-        <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Bab I — Pendahuluan</div>
-          <textarea rows="3" onchange="currentData.pendahuluan = this.value" class="w-full text-xs text-slate-700 border border-slate-200 rounded-lg p-2.5 leading-relaxed">${escapeHtml(currentData.pendahuluan)}</textarea>
-        </div>
-
         <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
-          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Bab II — Uraian Materi (${currentData.babMateri.length} Subbab)</div>
+          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Bab II — Uraian Materi (${currentData.babMateri.length} Subbab Mendalam)</div>
           ${currentData.babMateri.map((bab, idx) => `
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
               <input type="text" value="${escapeHtml(bab.judulSubbab)}" onchange="currentData.babMateri[${idx}].judulSubbab = this.value" class="w-full font-bold text-xs text-slate-900 bg-white border border-slate-300 rounded px-2.5 py-1" />
-              <textarea rows="3" onchange="currentData.babMateri[${idx}].uraian = this.value" class="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded p-2">${escapeHtml(bab.uraian)}</textarea>
+              <textarea rows="4" onchange="currentData.babMateri[${idx}].uraian = this.value" class="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded p-2">${escapeHtml(bab.uraian)}</textarea>
             </div>
           `).join("")}
         </div>
 
         <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
-          <div class="font-bold text-xs text-amber-900 uppercase tracking-wider">Bab III — Ringkasan Materi (${currentData.ringkasanMateri.length} Poin)</div>
+          <div class="font-bold text-xs text-amber-900 uppercase tracking-wider">Bab III — Ringkasan &amp; Glosarium (${(currentData.glosarium || []).length} Istilah)</div>
           <ul class="list-disc ml-4 text-xs text-slate-700 space-y-1">
-            ${currentData.ringkasanMateri.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+            ${(currentData.ringkasanMateri || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
           </ul>
         </div>
 
         <div class="p-4 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2">
-          <div class="font-bold text-xs text-blue-900 uppercase tracking-wider">Bab IV — LKPD (${currentData.lkpd.soalAktivitas.length} Aktivitas/Soal)</div>
+          <div class="font-bold text-xs text-blue-900 uppercase tracking-wider">Bab IV — LKPD &amp; Kunci Jawaban (${(currentData.lkpd.soalAktivitas || []).length} Soal)</div>
           <div class="space-y-2">
-            ${currentData.lkpd.soalAktivitas.map(s => `
+            ${(currentData.lkpd.soalAktivitas || []).map(s => `
               <div class="text-xs bg-white p-2.5 rounded-lg border border-blue-100">
                 <span class="font-bold text-blue-700">Soal ${s.nomor}:</span> ${escapeHtml(s.pertanyaan)}
               </div>
@@ -694,25 +782,18 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         </div>
 
         <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
-          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Rencana Slide PPTX &amp; Kata Kunci Gambar</div>
+          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Slide Presentasi PPTX (${(currentData.slides || []).length} Slide Lengkap)</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${(currentData.slides || []).map((sl, idx) => `
               <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
                 <div class="font-bold text-slate-900">Slide ${idx + 1}: ${escapeHtml(sl.judulSlide)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${(sl.poin || []).length} poin materi + kotak sorotan</div>
                 <div class="text-[11px] text-indigo-600 mt-1">Visual: <i>${escapeHtml(sl.catatanVisual || 'education concept')}</i></div>
               </div>
             `).join("")}
           </div>
         </div>
-
-        <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
-          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Daftar Pustaka (${(currentData.daftarPustaka || []).length} Referensi)</div>
-          <ul class="list-disc ml-4 text-[11px] text-slate-600 space-y-1">
-            ${(currentData.daftarPustaka || []).map(dp => `<li>${escapeHtml(dp)}</li>`).join("")}
-          </ul>
-        </div>
       `;
-      container.innerHTML = html;
     }
 
     function escapeHtml(str) {
@@ -724,13 +805,12 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
     }
 
     // ==========================================
-    // 5. EXPORT 1: COMPLETE BOOK PDF (COVER + ACCURATE TOC + BIBLIOGRAPHY)
+    // 5. EXPORT 1: THICK MULTI-CHAPTER BOOK PDF WITH ACCURATE TOC
     // ==========================================
     function downloadBookPDF() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const themeKey = document.getElementById("inpTema").value || "navy";
-      const theme = THEMES[themeKey];
+      const theme = THEMES[document.getElementById("inpTema").value || "navy"];
 
       const guru = document.getElementById("inpGuru").value.trim() || "Tim Penyusun Guru";
       const sekolah = document.getElementById("inpSekolah").value.trim() || "Satuan Pendidikan";
@@ -744,59 +824,53 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       const contentW = pageW - margin * 2;
       const tocEntries = [];
 
-      // --- PAGE 1: COVER PAGE ---
+      // PAGE 1: COVER
       doc.setFillColor(...theme.primary);
       doc.rect(0, 0, pageW, pageH, "F");
-
-      // Accent geometric sidebar
       doc.setFillColor(...theme.secondary);
       doc.rect(0, 0, 14, pageH, "F");
 
-      // Top school badge
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
-      doc.text(sekolah.toUpperCase(), 26, 32);
+      doc.text(sekolah.toUpperCase(), 26, 30);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.setTextColor(203, 213, 225);
-      doc.text(`${kurikulum}  |  ${mapel}  |  ${kelas}`, 26, 39);
+      doc.text(`${kurikulum}  |  ${mapel}  |  ${kelas}`, 26, 38);
 
-      // Decorative divider line
       doc.setDrawColor(...theme.secondary);
       doc.setLineWidth(1.2);
-      doc.line(26, 46, 185, 46);
+      doc.line(26, 45, 185, 45);
 
-      // Main Book Title
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(26);
       const titleLines = doc.splitTextToSize(currentData.judulBuku, 158);
-      doc.text(titleLines, 26, 78);
+      doc.text(titleLines, 26, 74);
 
-      let afterTitleY = 78 + titleLines.length * 11;
+      const afterTitleY = 74 + titleLines.length * 11;
       doc.setFont("helvetica", "normal");
       doc.setFontSize(13);
       doc.setTextColor(226, 232, 240);
       const subLines = doc.splitTextToSize(currentData.subjudul || "Bahan Ajar Lengkap, Ringkasan Materi & LKPD", 155);
       doc.text(subLines, 26, afterTitleY + 4);
 
-      // Feature box on cover
       doc.setFillColor(255, 255, 255);
-      doc.roundedRect(26, 175, 158, 42, 4, 4, "F");
+      doc.roundedRect(26, 174, 158, 48, 4, 4, "F");
       doc.setTextColor(...theme.primary);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
-      doc.text("CAKUPAN BUKU AJAR DIGITAL:", 34, 186);
+      doc.text("STRUKTUR BUKU AJAR LENGKAP:", 34, 185);
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
+      doc.setFontSize(9.8);
       doc.setTextColor(51, 65, 85);
-      doc.text("• Pendahuluan & Tujuan Pembelajaran Terstruktur", 34, 194);
-      doc.text("• Uraian Materi Lengkap & Contoh Penerapan", 34, 201);
-      doc.text("• Ringkasan Inti & Lembar Kerja Peserta Didik (LKPD)", 34, 208);
+      doc.text("• Bab I: Pendahuluan & Tujuan Pembelajaran", 34, 193);
+      doc.text("• Bab II: Uraian Materi Mendalam, Contoh & Catatan Penting", 34, 200);
+      doc.text("• Bab III: Ringkasan Materi & Glosarium Istilah Kunci", 34, 207);
+      doc.text("• Bab IV: LKPD Siswa, Kunci Jawaban & Daftar Pustaka", 34, 214);
 
-      // Author footer on cover
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(12);
@@ -808,11 +882,11 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       doc.setTextColor(148, 163, 184);
       doc.text(`Tahun Penyusunan ${new Date().getFullYear()}`, 26, 268);
 
-      // --- PAGE 2: PLACEHOLDER FOR TABLE OF CONTENTS (FILLED AFTER RENDERING BODY) ---
+      // PAGE 2: TABLE OF CONTENTS PLACEHOLDER
       doc.addPage();
       const tocPageNumber = doc.internal.getCurrentPageInfo().pageNumber;
 
-      // --- PAGE 3+: BOOK BODY ---
+      // PAGE 3+: CONTENT
       doc.addPage();
       let cursorY = 26;
 
@@ -823,8 +897,13 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         }
       }
 
-      function addChapterHeading(label, title, level = 1) {
-        ensureSpace(22);
+      function addSectionHeading(label, title, level = 1, startNewPage = false) {
+        if (startNewPage) {
+          doc.addPage();
+          cursorY = 26;
+        } else {
+          ensureSpace(24);
+        }
         const currentPage = doc.internal.getCurrentPageInfo().pageNumber;
         tocEntries.push({
           title: label ? `${label}: ${title}` : title,
@@ -842,7 +921,7 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
           doc.setFontSize(14);
           doc.setTextColor(...theme.primary);
           doc.text(title, margin + 4, cursorY + 7);
-          cursorY += 18;
+          cursorY += 19;
         } else {
           doc.setFont("helvetica", "bold");
           doc.setFontSize(12);
@@ -852,24 +931,44 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         }
       }
 
-      function addParagraph(text, isItalic = false) {
-        doc.setFont("helvetica", isItalic ? "italic" : "normal");
-        doc.setFontSize(10.5);
-        doc.setTextColor(30, 41, 59);
-        const lines = doc.splitTextToSize(String(text || ""), contentW);
-        lines.forEach(line => {
-          ensureSpace(6);
-          doc.text(line, margin, cursorY);
-          cursorY += 5.5;
+      function addParagraphs(rawText, fontSize = 10.5, isItalic = false) {
+        const blocks = String(rawText || "").split(/\n\s*\n/);
+        blocks.forEach(blk => {
+          const cleanBlk = blk.trim();
+          if (!cleanBlk) return;
+          doc.setFont("helvetica", isItalic ? "italic" : "normal");
+          doc.setFontSize(fontSize);
+          doc.setTextColor(30, 41, 59);
+          const lines = doc.splitTextToSize(cleanBlk, contentW);
+          lines.forEach(line => {
+            ensureSpace(6);
+            doc.text(line, margin, cursorY);
+            cursorY += 5.5;
+          });
+          cursorY += 3.5;
         });
-        cursorY += 3;
       }
 
-      // BAB I: PENDAHULUAN & TUJUAN PEMBELAJARAN
-      addChapterHeading("BAB I", "Pendahuluan & Tujuan Pembelajaran", 1);
-      addParagraph(currentData.pendahuluan);
+      function addCalloutBox(title, bodyText, bgRgb, borderRgb) {
+        if (!bodyText) return;
+        const wrapped = doc.splitTextToSize(`${title ? title + ": " : ""}${bodyText}`, contentW - 8);
+        const boxH = wrapped.length * 5.2 + 8;
+        ensureSpace(boxH + 4);
+        doc.setFillColor(...bgRgb);
+        doc.setDrawColor(...borderRgb);
+        doc.rect(margin, cursorY - 2, contentW, boxH, "FD");
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.8);
+        doc.setTextColor(30, 41, 59);
+        doc.text(wrapped, margin + 4, cursorY + 4);
+        cursorY += boxH + 6;
+      }
 
-      ensureSpace(15);
+      // BAB I
+      addSectionHeading("BAB I", "Pendahuluan & Tujuan Pembelajaran", 1, false);
+      addParagraphs(currentData.pendahuluan, 10.5, false);
+
+      ensureSpace(14);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
       doc.setTextColor(...theme.primary);
@@ -877,44 +976,34 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       cursorY += 6;
 
       (currentData.tujuanPembelajaran || []).forEach((tp, i) => {
-        addParagraph(`${i + 1}. ${tp}`);
-      });
-      cursorY += 4;
-
-      // BAB II: URAIAN MATERI LENGKAP
-      addChapterHeading("BAB II", "Uraian Materi Pembelajaran", 1);
-      (currentData.babMateri || []).forEach(sub => {
-        addChapterHeading("", sub.judulSubbab, 2);
-        addParagraph(sub.uraian);
-        if (sub.contohKasus) {
-          ensureSpace(18);
-          const boxLines = doc.splitTextToSize(sub.contohKasus, contentW - 8);
-          const boxH = boxLines.length * 5.2 + 8;
-          ensureSpace(boxH);
-          doc.setFillColor(248, 250, 252);
-          doc.setDrawColor(...theme.secondary);
-          doc.rect(margin, cursorY - 2, contentW, boxH, "FD");
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(9.8);
-          doc.setTextColor(30, 41, 59);
-          doc.text(boxLines, margin + 4, cursorY + 4);
-          cursorY += boxH + 5;
-        }
+        addParagraphs(`${i + 1}. ${tp}`, 10.5, false);
       });
 
-      // BAB III: RINGKASAN MATERI
-      addChapterHeading("BAB III", "Ringkasan Materi Inti", 1);
-      (currentData.ringkasanMateri || []).forEach((poin, idx) => {
-        addParagraph(`• ${poin}`);
+      // BAB II (EACH SUBBAB STARTS CLEANLY SO BOOK HAS MORE PAGES & AIRY LAYOUT)
+      addSectionHeading("BAB II", "Uraian Materi Mendalam", 1, true);
+      (currentData.babMateri || []).forEach((sub, idx) => {
+        addSectionHeading("", sub.judulSubbab, 2, idx > 0);
+        addParagraphs(sub.uraian, 10.5, false);
+        addCalloutBox("Contoh / Studi Kasus", sub.contohKasus, [248, 250, 252], theme.secondary);
+        addCalloutBox("Catatan Penting", sub.catatanPenting, theme.accent, theme.primary);
       });
-      cursorY += 4;
 
-      // BAB IV: LKPD (LEMBAR KERJA PESERTA DIDIK)
-      doc.addPage();
-      cursorY = 26;
-      addChapterHeading("BAB IV", currentData.lkpd.judulLkpd || "Lembar Kerja Peserta Didik (LKPD)", 1);
+      // BAB III: RINGKASAN & GLOSARIUM
+      addSectionHeading("BAB III", "Ringkasan Materi & Glosarium", 1, true);
+      (currentData.ringkasanMateri || []).forEach(poin => {
+        addParagraphs(`• ${poin}`, 10.5, false);
+      });
 
-      // Student Identity Box
+      if ((currentData.glosarium || []).length > 0) {
+        addSectionHeading("", "Glosarium Istilah Kunci", 2, false);
+        currentData.glosarium.forEach(g => {
+          addParagraphs(`${g.istilah}: ${g.arti}`, 10, false);
+        });
+      }
+
+      // BAB IV: LKPD
+      addSectionHeading("BAB IV", currentData.lkpd.judulLkpd || "Lembar Kerja Peserta Didik (LKPD)", 1, true);
+
       doc.setDrawColor(148, 163, 184);
       doc.rect(margin, cursorY, contentW, 20);
       doc.setFont("helvetica", "bold");
@@ -922,7 +1011,7 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       doc.setTextColor(51, 65, 85);
       doc.text("Nama Siswa / Kelompok : ...........................................................", margin + 4, cursorY + 7);
       doc.text("Kelas / Tanggal                 : ...........................................................", margin + 4, cursorY + 15);
-      cursorY += 26;
+      cursorY += 27;
 
       doc.setFont("helvetica", "bold");
       doc.setFontSize(10.5);
@@ -930,12 +1019,12 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       doc.text("Petunjuk Pengerjaan:", margin, cursorY);
       cursorY += 6;
       (currentData.lkpd.petunjuk || []).forEach((pt, idx) => {
-        addParagraph(`${idx + 1}. ${pt}`);
+        addParagraphs(`${idx + 1}. ${pt}`, 10, false);
       });
-      cursorY += 3;
+      cursorY += 2;
 
       (currentData.lkpd.soalAktivitas || []).forEach(item => {
-        ensureSpace(34);
+        ensureSpace(36);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10.5);
         doc.setTextColor(15, 23, 42);
@@ -945,24 +1034,28 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
           doc.text(l, margin, cursorY);
           cursorY += 5.5;
         });
-        // Answer box
-        ensureSpace(22);
+        ensureSpace(24);
         doc.setDrawColor(203, 213, 225);
-        doc.rect(margin, cursorY + 1, contentW, 18);
+        doc.rect(margin, cursorY + 1, contentW, 19);
         doc.setFontSize(8.5);
         doc.setTextColor(148, 163, 184);
-        doc.text("Jawaban:", margin + 3, cursorY + 6);
-        cursorY += 24;
+        doc.text("Jawaban / Pembahasan:", margin + 3, cursorY + 6);
+        cursorY += 25;
       });
 
-      // DAFTAR PUSTAKA
-      ensureSpace(35);
-      addChapterHeading("", "Daftar Pustaka", 1);
+      // LAMPIRAN: KUNCI JAWABAN & DAFTAR PUSTAKA
+      addSectionHeading("LAMPIRAN", "Kunci Jawaban LKPD & Daftar Pustaka", 1, true);
+      addSectionHeading("", "Kunci Jawaban & Pembahasan Singkat", 2, false);
+      (currentData.lkpd.soalAktivitas || []).forEach(item => {
+        addParagraphs(`Soal ${item.nomor}: ${item.kunciJawaban}`, 10, false);
+      });
+
+      addSectionHeading("", "Daftar Pustaka", 2, false);
       (currentData.daftarPustaka || []).forEach(ref => {
-        addParagraph(ref);
+        addParagraphs(ref, 10, false);
       });
 
-      // --- GO BACK TO PAGE 2 & RENDER ACCURATE TABLE OF CONTENTS ---
+      // RENDER ACCURATE TOC ON PAGE 2
       doc.setPage(tocPageNumber);
       doc.setFillColor(...theme.primary);
       doc.rect(0, 0, pageW, 24, "F");
@@ -971,22 +1064,21 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       doc.setFontSize(16);
       doc.text("DAFTAR ISI", margin, 16);
 
-      let tocY = 40;
+      let tocY = 38;
       tocEntries.forEach(entry => {
         if (tocY > pageH - 25) return;
         const isMain = entry.level === 1;
         doc.setFont("helvetica", isMain ? "bold" : "normal");
-        doc.setFontSize(isMain ? 11 : 10);
+        doc.setFontSize(isMain ? 10.5 : 9.5);
         doc.setTextColor(isMain ? theme.primary[0] : 71, isMain ? theme.primary[1] : 85, isMain ? theme.primary[2] : 105);
 
         const indent = isMain ? margin : margin + 6;
-        const cleanTitle = entry.title.length > 68 ? entry.title.substring(0, 65) + "..." : entry.title;
+        const cleanTitle = entry.title.length > 72 ? entry.title.substring(0, 69) + "..." : entry.title;
         doc.text(cleanTitle, indent, tocY);
 
         const pageStr = String(entry.page);
         doc.text(pageStr, pageW - margin, tocY, { align: "right" });
 
-        // Dotted leader line
         doc.setDrawColor(203, 213, 225);
         doc.setLineDashPattern([1, 1.5], 0);
         const textW = doc.getTextWidth(cleanTitle);
@@ -994,10 +1086,10 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
           doc.line(indent + textW + 3, tocY, pageW - margin - 8, tocY);
         }
         doc.setLineDashPattern([], 0);
-        tocY += isMain ? 9 : 7;
+        tocY += isMain ? 8.5 : 6.8;
       });
 
-      // --- ADD RUNNING HEADERS & PAGE NUMBERS TO ALL CONTENT PAGES (PAGE 2+) ---
+      // HEADERS & PAGE NUMBERS ON ALL PAGES 2+
       const totalPages = doc.internal.getNumberOfPages();
       for (let p = 2; p <= totalPages; p++) {
         doc.setPage(p);
@@ -1012,17 +1104,17 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
         doc.setTextColor(100, 116, 139);
-        doc.text(`${sekolah}`, margin, pageH - 10);
+        doc.text(sekolah, margin, pageH - 10);
         doc.text(`Halaman ${p} dari ${totalPages}`, pageW - margin, pageH - 10, { align: "right" });
       }
 
       const safeFilename = currentData.judulBuku.replace(/[^a-zA-Z0-9]/g, "_").substring(0, 35);
-      doc.save(`Buku_Ajar_${safeFilename}.pdf`);
-      showToast("Buku PDF lengkap dengan Daftar Isi & Daftar Pustaka berhasil diunduh!");
+      doc.save(`Buku_Ajar_Lengkap_${safeFilename}.pdf`);
+      showToast(`Buku PDF (${totalPages} halaman) dengan Daftar Isi & Daftar Pustaka berhasil diunduh!`);
     }
 
     // ==========================================
-    // 6. EXPORT 2: PPTX WITH TRANSITIONS & CONTEXTUAL IMAGES
+    // 6. EXPORT 2: COMPLETE PPTX WITH RICH BULLETS, CALLOUT BOX & IMAGES
     // ==========================================
     async function fetchImageAsBase64(keywords) {
       try {
@@ -1046,98 +1138,106 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       const btn = document.getElementById("btnDownloadPPT");
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<div class="text-xs font-bold text-amber-800 flex items-center gap-2"><span class="loader"></span> Menyiapkan Slide &amp; Gambar...</div>`;
+      btn.innerHTML = `<div class="text-xs font-bold text-amber-800 flex items-center gap-2"><span class="loader"></span> Menyusun Slide Lengkap...</div>`;
 
       try {
         const pptx = new PptxGenJS();
         pptx.layout = "LAYOUT_16x9";
-        const themeKey = document.getElementById("inpTema").value || "navy";
-        const theme = THEMES[themeKey];
+        const theme = THEMES[document.getElementById("inpTema").value || "navy"];
 
         const guru = document.getElementById("inpGuru").value.trim() || "Guru Mata Pelajaran";
         const sekolah = document.getElementById("inpSekolah").value.trim() || "Satuan Pendidikan";
         const mapel = document.getElementById("inpMapel").value.trim() || "Mata Pelajaran";
         const kelas = document.getElementById("inpKelas").value.trim() || "";
 
-        // Fetch contextual images in parallel for slides
         const slidesData = currentData.slides || [];
-        const imagePromises = slidesData.map(sl => fetchImageAsBase64(sl.catatanVisual));
-        const imagesBase64 = await Promise.all(imagePromises);
+        const imagesBase64 = await Promise.all(slidesData.map(sl => fetchImageAsBase64(sl.catatanVisual)));
 
-        // SLIDE 1: TITLE SLIDE
+        // SLIDE 1: COVER
         const coverSlide = pptx.addSlide();
         coverSlide.transition = { type: "fade", speed: "med" };
         coverSlide.background = { color: theme.hexP };
 
         coverSlide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.25, h: 5.625, fill: { color: theme.hexS } });
         coverSlide.addText(`${sekolah.toUpperCase()}  |  ${mapel} ${kelas}`, {
-          x: 0.7, y: 0.7, w: 8.5, h: 0.4, fontSize: 12, bold: true, color: "93C5FD"
+          x: 0.7, y: 0.65, w: 8.5, h: 0.4, fontSize: 12, bold: true, color: "93C5FD"
         });
         coverSlide.addText(currentData.judulBuku, {
-          x: 0.7, y: 1.4, w: 8.2, h: 1.8, fontSize: 30, bold: true, color: "FFFFFF", valign: "top"
+          x: 0.7, y: 1.35, w: 8.2, h: 1.85, fontSize: 28, bold: true, color: "FFFFFF", valign: "top"
         });
         coverSlide.addText(currentData.subjudul || "", {
-          x: 0.7, y: 3.3, w: 8.0, h: 0.8, fontSize: 15, color: "E2E8F0"
+          x: 0.7, y: 3.3, w: 8.0, h: 0.8, fontSize: 14, color: "E2E8F0"
         });
         coverSlide.addText(`Penyusun: ${guru}`, {
-          x: 0.7, y: 4.7, w: 8.0, h: 0.4, fontSize: 13, bold: true, color: "FFFFFF"
+          x: 0.7, y: 4.75, w: 8.0, h: 0.4, fontSize: 13, bold: true, color: "FFFFFF"
         });
 
         if (imagesBase64[0]) {
-          coverSlide.addImage({ data: imagesBase64[0], x: 9.2, y: 1.1, w: 3.5, h: 3.5, rounding: true });
+          coverSlide.addImage({ data: imagesBase64[0], x: 9.2, y: 1.15, w: 3.5, h: 3.4, rounding: true });
         }
 
         // CONTENT SLIDES
         slidesData.forEach((sl, idx) => {
           const slide = pptx.addSlide();
-          // Smooth slide transition
           slide.transition = { type: idx % 2 === 0 ? "push" : "wipe", speed: "med" };
           slide.background = { color: "F8FAFC" };
 
-          // Header Bar
           slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.333, h: 0.95, fill: { color: theme.hexP } });
-          slide.addText(`${idx + 1}. ${sl.judulSlide}`, {
-            x: 0.6, y: 0.2, w: 11.5, h: 0.55, fontSize: 21, bold: true, color: "FFFFFF"
+          slide.addText(`Slide ${idx + 1}: ${sl.judulSlide}`, {
+            x: 0.6, y: 0.14, w: 12.1, h: 0.45, fontSize: 19, bold: true, color: "FFFFFF"
           });
+          if (sl.subtopik) {
+            slide.addText(sl.subtopik, {
+              x: 0.6, y: 0.56, w: 12.1, h: 0.3, fontSize: 11, italic: true, color: "CBD5E1"
+            });
+          }
 
-          // Left Card for Bullet Points
           const hasImg = Boolean(imagesBase64[idx]);
-          const textBoxW = hasImg ? 7.3 : 12.1;
+          const textBoxW = hasImg ? 7.5 : 12.1;
+          const mainCardH = sl.kotakSorotan ? 3.05 : 3.9;
 
           slide.addShape(pptx.ShapeType.roundRect, {
-            x: 0.6, y: 1.25, w: textBoxW, h: 3.85,
+            x: 0.6, y: 1.18, w: textBoxW, h: mainCardH,
             fill: { color: "FFFFFF" }, line: { color: "CBD5E1", pt: 1 }
           });
 
           const bullets = (sl.poin || []).map(p => ({
             text: p,
-            options: { bullet: { type: "number" }, paraSpaceAfter: 14, fontSize: 16, color: "1E293B" }
+            options: { bullet: { type: "bullet" }, paraSpaceAfter: 9, fontSize: 14.5, color: "1E293B" }
           }));
 
           slide.addText(bullets, {
-            x: 0.85, y: 1.45, w: textBoxW - 0.5, h: 3.45, valign: "top"
+            x: 0.85, y: 1.32, w: textBoxW - 0.5, h: mainCardH - 0.25, valign: "top"
           });
 
-          // Right Visual Frame
-          if (hasImg) {
+          if (sl.kotakSorotan) {
             slide.addShape(pptx.ShapeType.roundRect, {
-              x: 8.2, y: 1.25, w: 4.5, h: 3.85,
-              fill: { color: theme.hexA }, line: { color: theme.hexS, pt: 1.5 }
+              x: 0.6, y: 4.35, w: textBoxW, h: 0.72,
+              fill: { color: theme.hexA }, line: { color: theme.hexS, pt: 1.2 }
             });
-            slide.addImage({
-              data: imagesBase64[idx],
-              x: 8.35, y: 1.4, w: 4.2, h: 3.1
-            });
-            slide.addText(`Ilustrasi: ${sl.catatanVisual || sl.judulSlide}`, {
-              x: 8.35, y: 4.58, w: 4.2, h: 0.4, fontSize: 10, italic: true, color: theme.hexP, align: "center"
+            slide.addText(sl.kotakSorotan, {
+              x: 0.8, y: 4.42, w: textBoxW - 0.4, h: 0.58, fontSize: 12, bold: true, color: theme.hexP, valign: "middle"
             });
           }
 
-          // Footer
+          if (hasImg) {
+            slide.addShape(pptx.ShapeType.roundRect, {
+              x: 8.3, y: 1.18, w: 4.43, h: 3.89,
+              fill: { color: "FFFFFF" }, line: { color: theme.hexS, pt: 1.5 }
+            });
+            slide.addImage({
+              data: imagesBase64[idx],
+              x: 8.45, y: 1.32, w: 4.13, h: 3.05
+            });
+            slide.addText(`Ilustrasi: ${sl.catatanVisual || sl.judulSlide}`, {
+              x: 8.45, y: 4.45, w: 4.13, h: 0.48, fontSize: 10, italic: true, color: theme.hexP, align: "center"
+            });
+          }
+
           slide.addText(`${currentData.judulBuku}  |  ${sekolah}`, {
-            x: 0.6, y: 5.25, w: 10, h: 0.3, fontSize: 10, color: "64748B"
+            x: 0.6, y: 5.25, w: 10.5, h: 0.3, fontSize: 10, color: "64748B"
           });
-          slide.addText(`Slide ${idx + 2}`, {
+          slide.addText(`${idx + 2} / ${slidesData.length + 1}`, {
             x: 11.5, y: 5.25, w: 1.2, h: 0.3, fontSize: 10, bold: true, color: theme.hexS, align: "right"
           });
 
@@ -1147,8 +1247,8 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         });
 
         const safeFilename = currentData.judulBuku.replace(/[^a-zA-Z0-9]/g, "_").substring(0, 35);
-        await pptx.writeFile({ fileName: `Presentasi_${safeFilename}.pptx` });
-        showToast("File PPTX dengan transisi & gambar kontekstual berhasil diunduh!");
+        await pptx.writeFile({ fileName: `Presentasi_Lengkap_${safeFilename}.pptx` });
+        showToast("PPTX lengkap dengan materi terstruktur & gambar berhasil diunduh!");
       } catch (err) {
         alert("Gagal membuat PPTX: " + err.message);
       } finally {
@@ -1158,37 +1258,26 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
     }
 
     // ==========================================
-    // 7. EXPORT 3: CLEAN WORD (.DOCX) — HANDOUT + LKPD + KUNCI JAWABAN
+    // 7. EXPORT 3: WORD (.DOCX) — HANDOUT + LKPD + KUNCI JAWABAN
     // ==========================================
     async function downloadDOCX() {
-      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, HeadingLevel, AlignmentType, PageBreak, BorderStyle } = window.docx;
+      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, HeadingLevel, AlignmentType, PageBreak } = window.docx;
 
       const guru = document.getElementById("inpGuru").value.trim() || "Guru Mata Pelajaran";
       const sekolah = document.getElementById("inpSekolah").value.trim() || "Satuan Pendidikan";
       const mapel = document.getElementById("inpMapel").value.trim() || "Mata Pelajaran";
       const kelas = document.getElementById("inpKelas").value.trim() || "-";
 
-      const children = [];
-
-      // Header Identitas Sekolah
-      children.push(
+      const children = [
         new Paragraph({
           alignment: AlignmentType.CENTER,
-          children: [
-            new TextRun({ text: sekolah.toUpperCase(), bold: true, size: 28 }),
-          ]
+          children: [new TextRun({ text: sekolah.toUpperCase(), bold: true, size: 28 })]
         }),
         new Paragraph({
           alignment: AlignmentType.CENTER,
           spacing: { after: 200 },
-          children: [
-            new TextRun({ text: `HANDOUT RINGKASAN MATERI & LEMBAR KERJA PESERTA DIDIK (LKPD)`, bold: true, size: 22, color: "1D4ED8" })
-          ]
-        })
-      );
-
-      // Tabel Identitas Mapel
-      children.push(
+          children: [new TextRun({ text: "HANDOUT RINGKASAN MATERI & LEMBAR KERJA PESERTA DIDIK (LKPD)", bold: true, size: 22, color: "1D4ED8" })]
+        }),
         new Table({
           width: { size: 100, type: WidthType.PERCENTAGE },
           rows: [
@@ -1210,21 +1299,13 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
             })
           ]
         }),
-        new Paragraph({ text: "", spacing: { after: 150 } })
-      );
-
-      // BAGIAN A: RINGKASAN MATERI (HANDOUT SISWA)
-      children.push(
+        new Paragraph({ text: "", spacing: { after: 150 } }),
         new Paragraph({
           heading: HeadingLevel.HEADING_2,
           spacing: { before: 120, after: 100 },
           children: [new TextRun({ text: "A. RINGKASAN MATERI INTI", bold: true, color: "1E3A8A" })]
-        }),
-        new Paragraph({
-          spacing: { after: 120 },
-          children: [new TextRun({ text: currentData.pendahuluan, size: 22 })]
         })
-      );
+      ];
 
       (currentData.ringkasanMateri || []).forEach(poin => {
         children.push(
@@ -1236,20 +1317,36 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         );
       });
 
-      // PAGE BREAK KE LEMBAR LKPD SISWA
-      children.push(new Paragraph({ children: [new PageBreak()] }));
+      if ((currentData.glosarium || []).length > 0) {
+        children.push(
+          new Paragraph({
+            heading: HeadingLevel.HEADING_3,
+            spacing: { before: 160, after: 80 },
+            children: [new TextRun({ text: "Glosarium Istilah Penting", bold: true, color: "1E3A8A" })]
+          })
+        );
+        currentData.glosarium.forEach(g => {
+          children.push(
+            new Paragraph({
+              spacing: { after: 60 },
+              children: [
+                new TextRun({ text: `${g.istilah}: `, bold: true, size: 21 }),
+                new TextRun({ text: g.arti, size: 21 })
+              ]
+            })
+          );
+        });
+      }
 
+      // LKPD PAGE
       children.push(
+        new Paragraph({ children: [new PageBreak()] }),
         new Paragraph({
           heading: HeadingLevel.HEADING_2,
           alignment: AlignmentType.CENTER,
           spacing: { after: 140 },
           children: [new TextRun({ text: `B. ${currentData.lkpd.judulLkpd.toUpperCase()}`, bold: true, color: "1E3A8A" })]
-        })
-      );
-
-      // Kotak Identitas Siswa
-      children.push(
+        }),
         new Table({
           width: { size: 100, type: WidthType.PERCENTAGE },
           rows: [
@@ -1267,16 +1364,13 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
             })
           ]
         }),
-        new Paragraph({ text: "", spacing: { after: 120 } })
-      );
-
-      // Petunjuk LKPD
-      children.push(
+        new Paragraph({ text: "", spacing: { after: 120 } }),
         new Paragraph({
           spacing: { after: 60 },
           children: [new TextRun({ text: "Petunjuk Pengerjaan:", bold: true, size: 22 })]
         })
       );
+
       (currentData.lkpd.petunjuk || []).forEach((pt, idx) => {
         children.push(
           new Paragraph({
@@ -1293,7 +1387,6 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         })
       );
 
-      // Soal + Kotak Jawaban Siap Cetak
       (currentData.lkpd.soalAktivitas || []).forEach(item => {
         children.push(
           new Paragraph({
@@ -1316,9 +1409,9 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
         );
       });
 
-      // PAGE BREAK KE HALAMAN KHUSUS GURU (KUNCI JAWABAN & RUBRIK)
-      children.push(new Paragraph({ children: [new PageBreak()] }));
+      // ANSWER KEY PAGE
       children.push(
+        new Paragraph({ children: [new PageBreak()] }),
         new Paragraph({
           heading: HeadingLevel.HEADING_2,
           spacing: { after: 120 },
@@ -1340,9 +1433,7 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
 
       const doc = new Document({
         sections: [{
-          properties: {
-            page: { margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 } }
-          },
+          properties: { page: { margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 } } },
           children
         }]
       });
@@ -1355,7 +1446,7 @@ Pastikan array "slides" berisi 7 hingga 9 slide yang runtut dari pembuka, konsep
       a.download = `LKPD_Ringkasan_${safeFilename}.docx`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("File Word (.docx) LKPD, Ringkasan & Kunci Jawaban berhasil diunduh!");
+      showToast("File Word (.docx) berhasil diunduh!");
     }
   </script>
 </body>
