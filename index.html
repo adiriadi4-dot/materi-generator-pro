@@ -82,7 +82,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Tema Warna Buku &amp; PPT</label>
-            <select id="inpTema" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="inpTema" onchange="renderPreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="navy">Biru Akademik (Navy &amp; Sky)</option>
               <option value="emerald">Hijau Sains (Emerald &amp; Teal)</option>
               <option value="crimson">Merah Terakota (Seni &amp; Humaniora)</option>
@@ -162,7 +162,7 @@
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">3</span>
               Unduh Paket Perangkat Ajar
             </h2>
-            <p id="statusBanner" class="text-xs text-slate-500 mt-0.5">PDF Buku kini dilengkapi gambar tiap subbab &amp; paragraf rata kiri-kanan (justify).</p>
+            <p id="statusBanner" class="text-xs text-emerald-700 font-semibold mt-0.5">Ilustrasi diagram otomatis aktif (100% muncul di pratinjau, PDF &amp; PPTX) + bisa upload foto sendiri.</p>
           </div>
         </div>
 
@@ -199,11 +199,11 @@
       <!-- Live Content Preview -->
       <div class="glass-card rounded-2xl p-5 sm:p-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-          <h3 class="font-bold text-sm text-slate-800">Pratinjau Struktur Materi (Dapat Diedit Sebelum Unduh)</h3>
+          <h3 class="font-bold text-sm text-slate-800">Pratinjau Materi &amp; Gambar (Bisa Diedit / Ganti Foto)</h3>
           <span id="slideCountBadge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">9 Slide PPT</span>
         </div>
 
-        <div id="previewContainer" class="space-y-4 max-h-[640px] overflow-y-auto pr-1 text-sm">
+        <div id="previewContainer" class="space-y-4 max-h-[680px] overflow-y-auto pr-1 text-sm">
           <!-- Populated dynamically -->
         </div>
       </div>
@@ -237,7 +237,7 @@
 
   <script>
     // ==========================================
-    // 1. STATE & DEFAULT DATA (WITH SUBBAB IMAGES)
+    // 1. STATE & DEFAULT DATA
     // ==========================================
     const THEMES = {
       navy:    { primary: [23, 37, 84],   secondary: [37, 99, 235],  accent: [219, 234, 254], hexP: "172554", hexS: "2563EB", hexA: "DBEAFE" },
@@ -246,7 +246,10 @@
       indigo:  { primary: [49, 46, 129],  secondary: [79, 70, 229],  accent: [224, 231, 255], hexP: "312E81", hexS: "4F46E5", hexA: "E0E7FF" }
     };
 
-    const imageCache = new Map();
+    const customImages = {
+      bab: {},
+      slides: {}
+    };
 
     let currentData = {
       judulBuku: "Hukum Kirchhoff dan Analisis Rangkaian Listrik Searah",
@@ -264,32 +267,32 @@
           uraian: "Hukum I Kirchhoff atau Kirchhoff's Current Law (KCL) menyatakan bahwa jumlah aljabar kuat arus listrik yang masuk ke suatu titik percabangan (simpul/node) sama dengan jumlah kuat arus listrik yang keluar dari titik percabangan tersebut.\n\nSecara fisis, hukum ini merupakan konsekuensi langsung dari hukum kekekalan muatan listrik. Muatan listrik tidak dapat diciptakan maupun dimusnahkan, dan pada kondisi tunak (steady state) tidak ada penumpukan muatan berlebih pada titik percabangan konduktor.\n\nSecara matematis dituliskan sebagai Sigma I_masuk = Sigma I_keluar, atau Sigma I = 0 dengan kesepakatan arus masuk bertanda positif dan arus keluar bertanda negatif.",
           contohKasus: "Contoh Soal 1: Pada sebuah titik simpul terdapat arus masuk I1 = 7 A dan I2 = 3,5 A, serta arus keluar I3 = 4 A. Berapakah besar arus keluar I4? Jawab: I1 + I2 = I3 + I4 -> 10,5 = 4 + I4 -> I4 = 6,5 Ampere.",
           catatanPenting: "Miskonsepsi umum: Menganggap arus listrik 'berkurang' setelah melewati satu beban. Yang berubah saat melewati hambatan adalah potensial listriknya, sedangkan jumlah muatan yang mengalir per detik tetap terjaga sesuai cabang.",
-          gambarSubbab: "electric current flow arrows diagram technology",
-          captionGambar: "Ilustrasi aliran arus listrik pada titik percabangan rangkaian"
+          poinDiagram: ["Titik Simpul (Node)", "Sigma I_masuk = Sigma I_keluar", "Kekekalan Muatan Listrik"],
+          captionGambar: "Bagan Konsep Hukum I Kirchhoff (Kekekalan Muatan pada Titik Simpul)"
         },
         {
           judulSubbab: "2. Hukum II Kirchhoff (Hukum Tegangan / KVL)",
           uraian: "Hukum II Kirchhoff atau Kirchhoff's Voltage Law (KVL) menyatakan bahwa dalam setiap lintasan tertutup (loop) pada suatu rangkaian listrik, jumlah aljabar gaya gerak listrik (GGL) dan penurunan tegangan (I x R) sama dengan nol.\n\nHukum ini mencerminkan hukum kekekalan energi: apabila sebuah muatan uji bergerak mengelilingi satu lintasan tertutup dan kembali ke titik awalnya, maka perubahan energi potensial listrik totalnya harus sama dengan nol.\n\nAgar perhitungan konsisten, tetapkan arah loop (searah atau berlawanan arah jarum jam), lalu terapkan aturan tanda pada sumber tegangan (E) dan hambatan (I.R) secara seragam di sepanjang loop tersebut.",
           contohKasus: "Contoh Soal 2: Suatu loop tunggal memiliki baterai E = 12 V (hambatan dalam diabaikan) dan hambatan total R = 6 Ohm. Berdasarkan Sigma E + Sigma (I.R) = 0, maka -12 + 6I = 0 sehingga I = 2 Ampere.",
           catatanPenting: "Aturan tanda praktis: Jika arah penelusuran loop melintasi kutub negatif menuju kutub positif baterai, gunakan +E; jika dari positif ke negatif, gunakan -E. Jika arah loop searah arus, gunakan +I.R; jika berlawanan arah arus, gunakan -I.R.",
-          gambarSubbab: "electronic battery resistor circuit voltage meter",
-          captionGambar: "Ilustrasi komponen sumber tegangan dan hambatan pada rangkaian tertutup"
+          poinDiagram: ["Lintasan Tertutup (Loop)", "Sigma E + Sigma (I.R) = 0", "Kekekalan Energi Listrik"],
+          captionGambar: "Bagan Konsep Hukum II Kirchhoff (Kekekalan Energi dalam Satu Loop)"
         },
         {
           judulSubbab: "3. Analisis Rangkaian Satu Loop dan Dua Loop",
           uraian: "Rangkaian satu loop memiliki satu jalur tertutup tunggal sehingga kuat arus di setiap komponennya sama besar. Penyelesaiannya cukup menggunakan satu persamaan KVL untuk menentukan arus, lalu beda potensial antar dua titik dihitung dengan menjumlahkan perubahan potensial sepanjang jalur di antara kedua titik tersebut.\n\nSementara itu, rangkaian dua loop memiliki dua lintasan tertutup yang saling berbagi cabang bersama. Langkah sistematisnya meliputi: (1) memberi nama arus pada tiap cabang, (2) menerapkan KCL pada titik simpul untuk mengurangi jumlah variabel yang tidak diketahui, dan (3) menerapkan KVL pada loop 1 dan loop 2 untuk memperoleh sistem persamaan linear.",
           contohKasus: "Strategi 2 Loop: Jika cabang tengah memiliki arus I3 yang merupakan gabungan I1 dan I2, substitusikan hubungan I3 = I1 + I2 ke persamaan loop agar lebih cepat diselesaikan dengan eliminasi.",
           catatanPenting: "Apabila hasil perhitungan kuat arus bernilai negatif (-), artinya arah arus sebenarnya berlawanan dengan arah asumsi awal yang digambar, namun besar magnitudo arusnya tetap sama.",
-          gambarSubbab: "mathematics physics formula chalkboard calculation",
-          captionGambar: "Visualisasi penyusunan persamaan dan analisis perhitungan sistematis"
+          poinDiagram: ["Identifikasi Cabang & Simpul", "Persamaan KCL + KVL", "Eliminasi / Substitusi"],
+          captionGambar: "Alur Sistematis Penyelesaian Rangkaian Satu Loop dan Dua Loop"
         },
         {
           judulSubbab: "4. Penerapan pada Sistem Kelistrikan & Keselamatan",
           uraian: "Prinsip Hukum Kirchhoff banyak diterapkan pada perancangan pembagi tegangan (voltage divider) pada sensor elektronika, jaringan distribusi listrik paralel, serta pengamanan beban berlebih menggunakan sekring atau MCB.\n\nPada instalasi rumah tangga, beban disusun paralel agar setiap alat memperoleh tegangan nominal yang sama (sekitar 220 V) dan dapat dioperasikan secara mandiri tanpa mematikan alat lain.",
           contohKasus: "Aplikasi Keselamatan: Jika terlalu banyak perangkat berdaya besar dinyalakan serentak pada satu jalur cabang paralel, total arus masuk melebihi batas aman kabel sehingga MCB memutus aliran untuk mencegah panas berlebih.",
           catatanPenting: "Selalu perhatikan batas kapasitas arus kabel dan pemutus sirkuit (MCB) saat menambahkan beban listrik pada rangkaian paralel.",
-          gambarSubbab: "modern smart home electrical panel safety",
-          captionGambar: "Penerapan sistem kelistrikan dan pengamanan instalasi modern"
+          poinDiagram: ["Rangkaian Paralel Rumah", "Pembagi Tegangan (Sensor)", "Proteksi Arus MCB"],
+          captionGambar: "Penerapan Rangkaian Listrik & Pengamanan Beban pada Instalasi"
         }
       ],
       ringkasanMateri: [
@@ -345,7 +348,7 @@
             "Keterkaitan konsep dengan instalasi listrik dan perangkat elektronik sehari-hari"
           ],
           kotakSorotan: "Tokoh: Gustav Robert Kirchhoff (1845) — Fondasi analisis rangkaian arus searah modern.",
-          catatanVisual: "electrical circuit board glowing blue schematic",
+          poinDiagram: ["Rangkaian DC", "Aturan Simpul & Loop", "Aplikasi Nyata"],
           catatanPresenter: "Buka pembelajaran dengan mengaitkan rangkaian lampu/stopkontak di kelas dengan konsep percabangan arus."
         },
         {
@@ -358,7 +361,7 @@
             "Menganalisis penerapan rangkaian paralel serta aspek keselamatan kelistrikan"
           ],
           kotakSorotan: "Fokus Capaian: Pemahaman konseptual, ketelitian matematis, dan penalaran aplikasi nyata.",
-          catatanVisual: "science classroom laboratory students experiment electricity",
+          poinDiagram: ["Konsep Dasar", "Perhitungan Loop", "Keselamatan Listrik"],
           catatanPresenter: "Jelaskan alur belajar hari ini mulai dari konsep dasar, contoh soal, hingga kerja kelompok LKPD."
         },
         {
@@ -371,7 +374,7 @@
             "Membantu menyederhanakan hubungan antar arus cabang pada rangkaian majemuk"
           ],
           kotakSorotan: "Rumus Cepat: Jika I_in = 7,5 A dan I_out1 = 2,5 A, maka I_out2 = 5,0 A.",
-          catatanVisual: "electric current flow arrows diagram technology",
+          poinDiagram: ["Arus Masuk (I_in)", "Titik Simpul", "Arus Keluar (I_out)"],
           catatanPresenter: "Gunakan analogi aliran air pada pipa bercabang agar siswa mudah membayangkan."
         },
         {
@@ -384,7 +387,7 @@
             "Memerlukan penetapan arah loop dan konsistensi aturan tanda sepanjang lintasan"
           ],
           kotakSorotan: "Perjanjian Tanda: Dari (-) ke (+) baterai = +E; searah loop pada resistor = +I.R.",
-          catatanVisual: "electronic battery resistor circuit voltage meter",
+          poinDiagram: ["GGL Sumber (E)", "Lintasan Loop", "Penurunan (I.R)"],
           catatanPresenter: "Tekankan bahwa konsistensi tanda di awal sangat menentukan ketepatan hasil akhir."
         },
         {
@@ -397,7 +400,7 @@
             "Periksa tanda hasil arus: tanda minus (-) berarti arah arus berlawanan dari asumsi awal"
           ],
           kotakSorotan: "Tips Anti-Keliru: Tuliskan satuan (Ampere, Volt, Ohm) di setiap langkah perhitungan.",
-          catatanVisual: "mathematics physics formula chalkboard calculation",
+          poinDiagram: ["Tandai Arus & Loop", "Susun KCL & KVL", "Eliminasi / Substitusi"],
           catatanPresenter: "Tunjukkan langkah demi langkah bagaimana menyusun persamaan tanpa terburu-buru."
         },
         {
@@ -410,7 +413,7 @@
             "Hubungkan hasil perhitungan dengan tegangan yang diterima tiap beban"
           ],
           kotakSorotan: "Evaluasi Mandiri: Selalu cek ulang apakah jumlah arus masuk sudah setara dengan arus keluar.",
-          catatanVisual: "engineering circuit multimeter testing laboratory",
+          poinDiagram: ["Data Diketahui", "Persamaan Aljabar", "Verifikasi Hasil"],
           catatanPresenter: "Ajak siswa menebak hasil terlebih dahulu sebelum menuliskan persamaan aljabar."
         },
         {
@@ -423,7 +426,7 @@
             "Penggunaan perangkat sesuai kapasitas daya mencegah panas berlebih dan korsleting"
           ],
           kotakSorotan: "Keselamatan: Jangan menumpuk terlalu banyak alat berdaya tinggi pada satu stopkontak cabang.",
-          catatanVisual: "modern smart home electrical panel safety",
+          poinDiagram: ["Tegangan Seragam", "Beban Paralel", "Pengaman MCB"],
           catatanPresenter: "Hubungkan materi fisika dengan kebiasaan aman menggunakan listrik di rumah."
         },
         {
@@ -436,7 +439,7 @@
             "Penerapan tepat mendukung efisiensi dan keamanan sistem kelistrikan"
           ],
           kotakSorotan: "Ingat: Muatan kekal di simpul, energi total kekal dalam satu putaran loop.",
-          catatanVisual: "study notes summary checklist notebook",
+          poinDiagram: ["KCL: Muatan Kekal", "KVL: Energi Kekal", "Analisis Tepat"],
           catatanPresenter: "Minta beberapa siswa menyebutkan satu poin terpenting yang baru dipahami."
         },
         {
@@ -449,7 +452,7 @@
             "Catat pertanyaan yang masih membingungkan untuk dibahas bersama guru"
           ],
           kotakSorotan: "Waktu Diskusi: Kerjakan secara aktif, teliti, dan saling melengkapi dalam kelompok.",
-          catatanVisual: "teamwork students discussing notebook study",
+          poinDiagram: ["Diskusi Kelompok", "Analisis & Hitung", "Presentasi Kelas"],
           catatanPresenter: "Arahkan siswa membuka LKPD dan berkeliling membimbing kelompok yang kesulitan."
         }
       ],
@@ -552,7 +555,107 @@
     }
 
     // ==========================================
-    // 3. MASTER PROMPT & GENERATION
+    // 3. GUARANTEED LOCAL DIAGRAM & IMAGE ENGINE (100% CORS-SAFE)
+    // ==========================================
+    function generateTopicDiagram(titleText, flowNodes, captionText, theme) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 960;
+      canvas.height = 540;
+      const ctx = canvas.getContext("2d");
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(1, `#${theme.hexA}`); ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);  // Outer border ctx.strokeStyle = `#${theme.hexS}`;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+      // Top header ribbon
+      ctx.fillStyle = `#${theme.hexP}`; ctx.fillRect(18, 18, canvas.width - 36, 72);  ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "left"; const safeTitle = String(titleText \vert{}\vert{} "Konsep Materi").substring(0, 58); ctx.fillText(safeTitle, 42, 62);  // Flow boxes in center const nodes = (Array.isArray(flowNodes) && flowNodes.length > 0) ? flowNodes.slice(0, 3) : ["Konsep Inti", "Analisis Penerapan", "Kesimpulan"];  const boxW = 240; const boxH = 150; const gap = 54; const totalFlowW = nodes.length * boxW + (nodes.length - 1) * gap; const startX = (canvas.width - totalFlowW) / 2; const boxY = 165;  nodes.forEach((nodeText, idx) => { const x = startX + idx * (boxW + gap);  // Card shadow & fill ctx.fillStyle = "#ffffff"; ctx.fillRect(x, boxY, boxW, boxH); ctx.strokeStyle = `#${theme.hexS}`;
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(x, boxY, boxW, boxH);
+
+        // Step badge
+        ctx.fillStyle = `#${theme.hexS}`; ctx.fillRect(x, boxY, boxW, 38); ctx.fillStyle = "#ffffff"; ctx.font = "bold 16px sans-serif"; ctx.textAlign = "center"; ctx.fillText(`TAHAP ${idx + 1}`, x + boxW / 2, boxY + 25);
+
+        // Node label wrapped
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 18px sans-serif";
+        const words = String(nodeText).split(/\s+/);
+        let lines = [];
+        let cur = "";
+        words.forEach(w => {
+          const test = cur ? `${cur}${w}` : w;
+          if (ctx.measureText(test).width > boxW - 24) {
+            if (cur) lines.push(cur);
+            cur = w;
+          } else {
+            cur = test;
+          }
+        });
+        if (cur) lines.push(cur);
+
+        let textY = boxY + 72;
+        lines.slice(0, 3).forEach(l => {
+          ctx.fillText(l, x + boxW / 2, textY);
+          textY += 25;
+        });
+
+        // Arrow to next node
+        if (idx < nodes.length - 1) {
+          const arrowStartX = x + boxW + 8;
+          const arrowEndX = x + boxW + gap - 8;
+          const arrowY = boxY + boxH / 2;
+
+          ctx.strokeStyle = `#${theme.hexP}`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(arrowStartX, arrowY); ctx.lineTo(arrowEndX - 10, arrowY); ctx.stroke();  ctx.fillStyle = `#${theme.hexP}`;
+          ctx.beginPath();
+          ctx.moveTo(arrowEndX, arrowY);
+          ctx.lineTo(arrowEndX - 14, arrowY - 9);
+          ctx.lineTo(arrowEndX - 14, arrowY + 9);
+          ctx.closePath();
+          ctx.fill();
+        }
+      });
+
+      // Bottom caption strip
+      ctx.fillStyle = `#${theme.hexP}`;
+      ctx.fillRect(18, canvas.height - 74, canvas.width - 36, 56);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "italic 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(captionText || safeTitle).substring(0, 82), canvas.width / 2, canvas.height - 40);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function getSubbabImage(idx) {
+      if (customImages.bab[idx]) return customImages.bab[idx];
+      const theme = THEMES[document.getElementById("inpTema").value || "navy"];
+      const sub = (currentData.babMateri || [])[idx] || {};
+      return generateTopicDiagram(sub.judulSubbab, sub.poinDiagram, sub.captionGambar, theme);
+    }
+
+    function getSlideImage(idx) {
+      if (customImages.slides[idx]) return customImages.slides[idx];
+      const theme = THEMES[document.getElementById("inpTema").value || "navy"];
+      const sl = (currentData.slides || [])[idx] || {};
+      return generateTopicDiagram(sl.judulSlide, sl.poinDiagram, sl.subtopik || sl.kotakSorotan, theme);
+    }
+
+    function handleCustomImageUpload(type, idx, fileInput) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customImages[type][idx] = reader.result;
+        renderPreview();
+        showToast("Gambar kustom berhasil dipasang!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==========================================
+    // 4. MASTER PROMPT & AI GENERATION
     // ==========================================
     function buildMasterPrompt() {
       const mapel = document.getElementById("inpMapel").value.trim() || "Umum";
@@ -581,32 +684,32 @@ Gunakan struktur JSON PERSIS seperti skema berikut:
       "uraian": "Uraian mendalam 3 paragraf lengkap tentang konsep dasar, prinsip, dan mekanismenya.",
       "contohKasus": "Contoh soal atau studi kasus lengkap beserta langkah penyelesaiannya.",
       "catatanPenting": "Catatan penting atau miskonsepsi yang sering terjadi pada siswa.",
-      "gambarSubbab": "3-5 kata kunci bahasa Inggris untuk ilustrasi subbab 1",
-      "captionGambar": "Keterangan gambar ilustrasi subbab 1"
+      "poinDiagram": ["Konsep 1", "Konsep 2", "Konsep 3"],
+      "captionGambar": "Keterangan bagan ilustrasi subbab 1"
     },
     {
       "judulSubbab": "2. Subbab Kedua",
       "uraian": "Uraian mendalam 3 paragraf lengkap tentang komponen/aturan/tahapan utama.",
       "contohKasus": "Contoh penerapan atau analisis kasus lengkap.",
       "catatanPenting": "Tips atau hal krusial yang perlu diperhatikan.",
-      "gambarSubbab": "3-5 kata kunci bahasa Inggris untuk ilustrasi subbab 2",
-      "captionGambar": "Keterangan gambar ilustrasi subbab 2"
+      "poinDiagram": ["Komponen A", "Aturan B", "Hasil C"],
+      "captionGambar": "Keterangan bagan ilustrasi subbab 2"
     },
     {
       "judulSubbab": "3. Subbab Ketiga",
       "uraian": "Uraian mendalam 3 paragraf tentang pendalaman, variasi kasus, atau hubungan antar konsep.",
       "contohKasus": "Studi kasus analitis lengkap.",
       "catatanPenting": "Catatan evaluasi atau penguatan konsep.",
-      "gambarSubbab": "3-5 kata kunci bahasa Inggris untuk ilustrasi subbab 3",
-      "captionGambar": "Keterangan gambar ilustrasi subbab 3"
+      "poinDiagram": ["Langkah 1", "Langkah 2", "Langkah 3"],
+      "captionGambar": "Keterangan bagan ilustrasi subbab 3"
     },
     {
       "judulSubbab": "4. Subbab Keempat",
       "uraian": "Uraian mendalam 3 paragraf tentang aplikasi kehidupan nyata, evaluasi, atau pengembangan lanjutan.",
       "contohKasus": "Contoh penerapan kontekstual di dunia nyata.",
       "catatanPenting": "Pesan etika, ketelitian, atau keselamatan/kualitas sesuai mapel.",
-      "gambarSubbab": "3-5 kata kunci bahasa Inggris untuk ilustrasi subbab 4",
-      "captionGambar": "Keterangan gambar ilustrasi subbab 4"
+      "poinDiagram": ["Aplikasi Nyata", "Evaluasi", "Keamanan/Mutu"],
+      "captionGambar": "Keterangan bagan ilustrasi subbab 4"
     }
   ],
   "ringkasanMateri": ["Ringkasan 1", "Ringkasan 2", "Ringkasan 3", "Ringkasan 4", "Ringkasan 5"],
@@ -632,7 +735,7 @@ Gunakan struktur JSON PERSIS seperti skema berikut:
       "subtopik": "Subjudul singkat slide",
       "poin": ["Poin 1", "Poin 2", "Poin 3", "Poin 4"],
       "kotakSorotan": "Sorotan penting slide",
-      "catatanVisual": "3-5 kata kunci bahasa Inggris untuk ilustrasi slide",
+      "poinDiagram": ["Poin Visual 1", "Poin Visual 2", "Poin Visual 3"],
       "catatanPresenter": "Catatan guru"
     }
   ],
@@ -721,7 +824,7 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
         const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const parsed = cleanAndParseJSON(rawText);
         validateAndApplyData(parsed);
-        showToast("Berhasil! Buku bergambar, PPT lengkap & Word siap diunduh.");
+        showToast("Berhasil! Gambar bagan & seluruh file siap diunduh.");
       } catch (err) {
         alert("Terjadi kendala saat generate: " + err.message);
       } finally {
@@ -737,14 +840,15 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
       data.glosarium = data.glosarium || [];
       data.slides = data.slides || [];
       data.daftarPustaka = data.daftarPustaka || [];
+      customImages.bab = {};
+      customImages.slides = {};
       currentData = data;
       document.getElementById("statusBanner").textContent = `Materi aktif: "${data.judulBuku}" (${data.babMateri.length} Subbab Bergambar, ${(data.slides || []).length} Slide PPT).`;
-      document.getElementById("statusBanner").className = "text-xs text-emerald-700 font-semibold mt-0.5";
       renderPreview();
     }
 
     // ==========================================
-    // 4. PREVIEW & EDITING
+    // 5. LIVE PREVIEW WITH VISIBLE IMAGES & UPLOAD
     // ==========================================
     function renderPreview() {
       const container = document.getElementById("previewContainer");
@@ -757,18 +861,27 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
           <input type="text" value="${escapeHtml(currentData.subjudul || '')}" onchange="currentData.subjudul = this.value" class="w-full text-xs text-slate-600 bg-white border border-slate-300 rounded-lg px-3 py-1.5" />
         </div>
 
-        <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
-          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Bab II — Uraian Materi &amp; Ilustrasi (${currentData.babMateri.length} Subbab)</div>
-          ${currentData.babMateri.map((bab, idx) => `
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-              <input type="text" value="${escapeHtml(bab.judulSubbab)}" onchange="currentData.babMateri[${idx}].judulSubbab = this.value" class="w-full font-bold text-xs text-slate-900 bg-white border border-slate-300 rounded px-2.5 py-1" />
-              <textarea rows="3" onchange="currentData.babMateri[${idx}].uraian = this.value" class="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded p-2">${escapeHtml(bab.uraian)}</textarea>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                <input type="text" value="${escapeHtml(bab.gambarSubbab || '')}" placeholder="Kata kunci gambar (EN)" onchange="currentData.babMateri[${idx}].gambarSubbab = this.value" class="bg-white border border-slate-200 rounded px-2 py-1 text-indigo-700" />
-                <input type="text" value="${escapeHtml(bab.captionGambar || '')}" placeholder="Keterangan gambar (ID)" onchange="currentData.babMateri[${idx}].captionGambar = this.value" class="bg-white border border-slate-200 rounded px-2 py-1 text-slate-600" />
+        <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-4">
+          <div class="font-bold text-xs text-slate-800 uppercase tracking-wider">Bab II — Uraian Materi &amp; Gambar Subbab (${currentData.babMateri.length} Subbab)</div>
+          ${currentData.babMateri.map((bab, idx) => {
+            const imgSrc = getSubbabImage(idx);
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <input type="text" value="${escapeHtml(bab.judulSubbab)}" onchange="currentData.babMateri[${idx}].judulSubbab = this.value; renderPreview();" class="w-full font-bold text-xs text-slate-900 bg-white border border-slate-300 rounded px-2.5 py-1.5" />
+                <div class="rounded-lg overflow-hidden border border-slate-300 bg-white">
+                  <img src="${imgSrc}" alt="${escapeHtml(bab.captionGambar || bab.judulSubbab)}" class="w-full h-44 object-contain bg-slate-100" />
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <input type="text" value="${escapeHtml(bab.captionGambar || '')}" placeholder="Keterangan gambar" onchange="currentData.babMateri[${idx}].captionGambar = this.value; renderPreview();" class="flex-1 min-w-[200px] bg-white border border-slate-300 rounded px-2.5 py-1 text-slate-700" />
+                  <label class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer transition">
+                    Ganti Foto/Gambar
+                    <input type="file" accept="image/*" class="hidden" onchange="handleCustomImageUpload('bab', ${idx}, this)" />
+                  </label>
+                </div>
+                <textarea rows="3" onchange="currentData.babMateri[${idx}].uraian = this.value" class="w-full text-xs text-slate-700 bg-white border border-slate-200 rounded p-2">${escapeHtml(bab.uraian)}</textarea>
               </div>
-            </div>
-          `).join("")}
+            `;
+          }).join("")}
         </div>
 
         <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200 space-y-2">
@@ -800,457 +913,371 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
     }
 
     // ==========================================
-    // 5. IMAGE FETCHER WITH CANVAS FALLBACK
-    // ==========================================
-    function createFallbackIllustration(labelText, theme) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 800;
-      canvas.height = 450;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = `#${theme.hexA}`;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = `#${theme.hexS}`;
-      ctx.lineWidth = 8;
-      ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
-
-      ctx.fillStyle = `#${theme.hexP}`;
-      ctx.font = "bold 26px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("ILUSTRASI MATERI PEMBELAJARAN", canvas.width / 2, 165);
-
-      ctx.fillStyle = "#334155";
-      ctx.font = "20px sans-serif";
-      const safeLabel = (labelText || "Konsep & Penerapan").substring(0, 56);
-      ctx.fillText(safeLabel, canvas.width / 2, 225);
-
-      ctx.fillStyle = "#64748B";
-      ctx.font = "italic 16px sans-serif";
-      ctx.fillText("Visualisasi Konsep & Studi Kasus", canvas.width / 2, 275);
-
-      return canvas.toDataURL("image/png");
-    }
-
-    async function getContextualImage(keywords, fallbackLabel, theme) {
-      const cleanQuery = encodeURIComponent((keywords || "education classroom learning").split(/\s+/).slice(0, 3).join(","));
-      const cacheKey = `${cleanQuery}_${theme.hexP}`;
-      if (imageCache.has(cacheKey)) {
-        return imageCache.get(cacheKey);
-      }
-
-      try {
-        const url = `[https://loremflickr.com/800/450/$](https://loremflickr.com/800/450/$){cleanQuery}`;
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 4500);
-        const res = await fetch(url, { signal: controller.signal });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error("Network error");
-        const blob = await res.blob();
-        const base64 = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(blob);
-        });
-        imageCache.set(cacheKey, base64);
-        return base64;
-      } catch (e) {
-        const fallback = createFallbackIllustration(fallbackLabel || keywords, theme);
-        imageCache.set(cacheKey, fallback);
-        return fallback;
-      }
-    }
-
-    // ==========================================
     // 6. EXPORT 1: JUSTIFIED & ILLUSTRATED BOOK PDF
     // ==========================================
-    async function downloadBookPDF() {
-      const btn = document.getElementById("btnDownloadPDF");
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<div class="text-xs font-bold text-rose-800 flex items-center gap-2"><span class="loader"></span> Menyusun Gambar &amp; PDF...</div>`;
+    function downloadBookPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const theme = THEMES[document.getElementById("inpTema").value || "navy"];
 
-      try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-        const theme = THEMES[document.getElementById("inpTema").value || "navy"];
+      const guru = document.getElementById("inpGuru").value.trim() || "Tim Penyusun Guru";
+      const sekolah = document.getElementById("inpSekolah").value.trim() || "Satuan Pendidikan";
+      const mapel = document.getElementById("inpMapel").value.trim() || "Mata Pelajaran";
+      const kelas = document.getElementById("inpKelas").value.trim() || "Semua Jenjang";
+      const kurikulum = document.getElementById("inpKurikulum").value;
 
-        const guru = document.getElementById("inpGuru").value.trim() || "Tim Penyusun Guru";
-        const sekolah = document.getElementById("inpSekolah").value.trim() || "Satuan Pendidikan";
-        const mapel = document.getElementById("inpMapel").value.trim() || "Mata Pelajaran";
-        const kelas = document.getElementById("inpKelas").value.trim() || "Semua Jenjang";
-        const kurikulum = document.getElementById("inpKurikulum").value;
+      const babList = currentData.babMateri || [];
+      const pageW = 210;
+      const pageH = 297;
+      const margin = 20;
+      const contentW = pageW - margin * 2;
+      const tocEntries = [];
 
-        // Pre-fetch illustrations for each subbab
-        const babList = currentData.babMateri || [];
-        const babImages = await Promise.all(
-          babList.map(b => getContextualImage(b.gambarSubbab || b.judulSubbab, b.captionGambar || b.judulSubbab, theme))
-        );
+      // PAGE 1: COVER
+      doc.setFillColor(...theme.primary);
+      doc.rect(0, 0, pageW, pageH, "F");
+      doc.setFillColor(...theme.secondary);
+      doc.rect(0, 0, 14, pageH, "F");
 
-        const pageW = 210;
-        const pageH = 297;
-        const margin = 20;
-        const contentW = pageW - margin * 2;
-        const tocEntries = [];
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text(sekolah.toUpperCase(), 26, 30);
 
-        // PAGE 1: COVER
-        doc.setFillColor(...theme.primary);
-        doc.rect(0, 0, pageW, pageH, "F");
-        doc.setFillColor(...theme.secondary);
-        doc.rect(0, 0, 14, pageH, "F");
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(203, 213, 225);
+      doc.text(`${kurikulum}  |  ${mapel}  |  ${kelas}`, 26, 38);
 
-        doc.setTextColor(255, 255, 255);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        doc.text(sekolah.toUpperCase(), 26, 30);
+      doc.setDrawColor(...theme.secondary);
+      doc.setLineWidth(1.2);
+      doc.line(26, 45, 185, 45);
 
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(10);
-        doc.setTextColor(203, 213, 225);
-        doc.text(`${kurikulum}  |  ${mapel}  |  ${kelas}`, 26, 38);
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(26);
+      const titleLines = doc.splitTextToSize(currentData.judulBuku, 158);
+      doc.text(titleLines, 26, 74);
 
-        doc.setDrawColor(...theme.secondary);
-        doc.setLineWidth(1.2);
-        doc.line(26, 45, 185, 45);
+      const afterTitleY = 74 + titleLines.length * 11;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(13);
+      doc.setTextColor(226, 232, 240);
+      const subLines = doc.splitTextToSize(currentData.subjudul || "Bahan Ajar Lengkap, Ringkasan Materi & LKPD", 155);
+      doc.text(subLines, 26, afterTitleY + 4);
 
-        doc.setTextColor(255, 255, 255);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(26);
-        const titleLines = doc.splitTextToSize(currentData.judulBuku, 158);
-        doc.text(titleLines, 26, 74);
+      doc.setFillColor(255, 255, 255);
+      doc.roundedRect(26, 174, 158, 48, 4, 4, "F");
+      doc.setTextColor(...theme.primary);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text("STRUKTUR BUKU AJAR LENGKAP:", 34, 185);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.8);
+      doc.setTextColor(51, 65, 85);
+      doc.text("• Bab I: Pendahuluan & Tujuan Pembelajaran", 34, 193);
+      doc.text("• Bab II: Uraian Materi Bergambar & Studi Kasus", 34, 200);
+      doc.text("• Bab III: Ringkasan Materi & Glosarium Istilah Kunci", 34, 207);
+      doc.text("• Bab IV: LKPD Siswa, Kunci Jawaban & Daftar Pustaka", 34, 214);
 
-        const afterTitleY = 74 + titleLines.length * 11;
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(13);
-        doc.setTextColor(226, 232, 240);
-        const subLines = doc.splitTextToSize(currentData.subjudul || "Bahan Ajar Lengkap, Ringkasan Materi & LKPD", 155);
-        doc.text(subLines, 26, afterTitleY + 4);
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text("Disusun oleh:", 26, 252);
+      doc.setFontSize(14);
+      doc.text(guru, 26, 260);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(148, 163, 184);
+      doc.text(`Tahun Penyusunan ${new Date().getFullYear()}`, 26, 268);
 
-        doc.setFillColor(255, 255, 255);
-        doc.roundedRect(26, 174, 158, 48, 4, 4, "F");
-        doc.setTextColor(...theme.primary);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        doc.text("STRUKTUR BUKU AJAR LENGKAP:", 34, 185);
+      // PAGE 2: TOC PLACEHOLDER
+      doc.addPage();
+      const tocPageNumber = doc.internal.getCurrentPageInfo().pageNumber;
+
+      // PAGE 3+: CONTENT
+      doc.addPage();
+      let cursorY = 26;
+
+      function ensureSpace(neededHeight) {
+        if (cursorY + neededHeight > pageH - 22) {
+          doc.addPage();
+          cursorY = 26;
+        }
+      }
+
+      function drawJustifiedLine(lineText, x, y, maxWidth, isLastLine) {
+        const trimmed = lineText.trim();
+        const words = trimmed.split(/\s+/);
+        if (isLastLine || words.length <= 1) {
+          doc.text(trimmed, x, y);
+          return;
+        }
+        const totalWordsWidth = words.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
+        const extraSpace = maxWidth - totalWordsWidth;
+        if (extraSpace <= 0 || extraSpace > maxWidth * 0.35) {
+          doc.text(trimmed, x, y);
+          return;
+        }
+        const gap = extraSpace / (words.length - 1);
+        let curX = x;
+        words.forEach((w, idx) => {
+          doc.text(w, curX, y);
+          curX += doc.getTextWidth(w) + (idx < words.length - 1 ? gap : 0);
+        });
+      }
+
+      function addSectionHeading(label, title, level = 1, startNewPage = false) {
+        if (startNewPage) {
+          doc.addPage();
+          cursorY = 26;
+        } else {
+          ensureSpace(24);
+        }
+        const currentPage = doc.internal.getCurrentPageInfo().pageNumber;
+        tocEntries.push({
+          title: label ? `${label}: ${title}` : title,
+          page: currentPage,
+          level
+        });
+
+        if (level === 1) {
+          doc.setFillColor(...theme.accent);
+          doc.roundedRect(margin, cursorY - 5, contentW, 16, 2, 2, "F");
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.setTextColor(...theme.secondary);
+          if (label) doc.text(label.toUpperCase(), margin + 4, cursorY);
+          doc.setFontSize(14);
+          doc.setTextColor(...theme.primary);
+          doc.text(title, margin + 4, cursorY + 7);
+          cursorY += 19;
+        } else {
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(12);
+          doc.setTextColor(...theme.primary);
+          doc.text(title, margin, cursorY);
+          cursorY += 7;
+        }
+      }
+
+      function addJustifiedParagraphs(rawText, fontSize = 10.5, justify = true) {
+        const blocks = String(rawText || "").split(/\n\s*\n/);
+        blocks.forEach(blk => {
+          const cleanBlk = blk.trim();
+          if (!cleanBlk) return;
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(fontSize);
+          doc.setTextColor(30, 41, 59);
+          const lines = doc.splitTextToSize(cleanBlk, contentW);
+          lines.forEach((line, i) => {
+            ensureSpace(6.2);
+            const isLast = i === lines.length - 1 || !justify;
+            drawJustifiedLine(line, margin, cursorY, contentW, isLast);
+            cursorY += 5.7;
+          });
+          cursorY += 3.5;
+        });
+      }
+
+      function addSubbabIllustration(imgDataUrl, captionText) {
+        if (!imgDataUrl) return;
+        const imgW = contentW;
+        const imgH = 76;
+        const capText = captionText || "Ilustrasi konsep pembelajaran";
+        const capLines = doc.splitTextToSize(capText, contentW);
+        const totalH = imgH + capLines.length * 4.5 + 8;
+
+        ensureSpace(totalH);
+        const fmt = imgDataUrl.startsWith("data:image/jpeg") || imgDataUrl.startsWith("data:image/jpg") ? "JPEG" : "PNG";
+        doc.addImage(imgDataUrl, fmt, margin, cursorY, imgW, imgH);
+        doc.setDrawColor(203, 213, 225);
+        doc.rect(margin, cursorY, imgW, imgH);
+
+        cursorY += imgH + 4.5;
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(9);
+        doc.setTextColor(71, 85, 105);
+        capLines.forEach(cl => {
+          doc.text(cl, pageW / 2, cursorY, { align: "center" });
+          cursorY += 4.3;
+        });
+        cursorY += 5;
+      }
+
+      function addCalloutBox(title, bodyText, bgRgb, borderRgb) {
+        if (!bodyText) return;
+        const wrapped = doc.splitTextToSize(`${title ? title + ": " : ""}${bodyText}`, contentW - 8);
+        const boxH = wrapped.length * 5.2 + 8;
+        ensureSpace(boxH + 4);
+        doc.setFillColor(...bgRgb);
+        doc.setDrawColor(...borderRgb);
+        doc.rect(margin, cursorY - 2, contentW, boxH, "FD");
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9.8);
-        doc.setTextColor(51, 65, 85);
-        doc.text("• Bab I: Pendahuluan & Tujuan Pembelajaran", 34, 193);
-        doc.text("• Bab II: Uraian Materi Bergambar & Studi Kasus", 34, 200);
-        doc.text("• Bab III: Ringkasan Materi & Glosarium Istilah Kunci", 34, 207);
-        doc.text("• Bab IV: LKPD Siswa, Kunci Jawaban & Daftar Pustaka", 34, 214);
+        doc.setTextColor(30, 41, 59);
+        doc.text(wrapped, margin + 4, cursorY + 4);
+        cursorY += boxH + 6;
+      }
 
-        doc.setTextColor(255, 255, 255);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(12);
-        doc.text("Disusun oleh:", 26, 252);
-        doc.setFontSize(14);
-        doc.text(guru, 26, 260);
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(10);
-        doc.setTextColor(148, 163, 184);
-        doc.text(`Tahun Penyusunan ${new Date().getFullYear()}`, 26, 268);
+      // BAB I
+      addSectionHeading("BAB I", "Pendahuluan & Tujuan Pembelajaran", 1, false);
+      addJustifiedParagraphs(currentData.pendahuluan, 10.5, true);
 
-        // PAGE 2: TOC PLACEHOLDER
-        doc.addPage();
-        const tocPageNumber = doc.internal.getCurrentPageInfo().pageNumber;
+      ensureSpace(14);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.setTextColor(...theme.primary);
+      doc.text("Tujuan Pembelajaran:", margin, cursorY);
+      cursorY += 6;
 
-        // PAGE 3+: CONTENT
-        doc.addPage();
-        let cursorY = 26;
+      (currentData.tujuanPembelajaran || []).forEach((tp, i) => {
+        addJustifiedParagraphs(`${i + 1}. ${tp}`, 10.5, true);
+      });
 
-        function ensureSpace(neededHeight) {
-          if (cursorY + neededHeight > pageH - 22) {
-            doc.addPage();
-            cursorY = 26;
-          }
-        }
+      // BAB II
+      addSectionHeading("BAB II", "Uraian Materi Bergambar", 1, true);
+      babList.forEach((sub, idx) => {
+        addSectionHeading("", sub.judulSubbab, 2, idx > 0);
+        addSubbabIllustration(getSubbabImage(idx), sub.captionGambar || sub.judulSubbab);
+        addJustifiedParagraphs(sub.uraian, 10.5, true);
+        addCalloutBox("Contoh / Studi Kasus", sub.contohKasus, [248, 250, 252], theme.secondary);
+        addCalloutBox("Catatan Penting", sub.catatanPenting, theme.accent, theme.primary);
+      });
 
-        // Helper: Render a single line with true left-right justification
-        function drawJustifiedLine(lineText, x, y, maxWidth, isLastLine) {
-          const trimmed = lineText.trim();
-          const words = trimmed.split(/\s+/);
-          if (isLastLine || words.length <= 1) {
-            doc.text(trimmed, x, y);
-            return;
-          }
-          const totalWordsWidth = words.reduce((acc, w) => acc + doc.getTextWidth(w), 0);
-          const extraSpace = maxWidth - totalWordsWidth;
-          // Guard against over-stretching short lines
-          if (extraSpace <= 0 || extraSpace > maxWidth * 0.35) {
-            doc.text(trimmed, x, y);
-            return;
-          }
-          const gap = extraSpace / (words.length - 1);
-          let curX = x;
-          words.forEach((w, idx) => {
-            doc.text(w, curX, y);
-            curX += doc.getTextWidth(w) + (idx < words.length - 1 ? gap : 0);
-          });
-        }
+      // BAB III
+      addSectionHeading("BAB III", "Ringkasan Materi & Glosarium", 1, true);
+      (currentData.ringkasanMateri || []).forEach(poin => {
+        addJustifiedParagraphs(`• ${poin}`, 10.5, true);
+      });
 
-        function addSectionHeading(label, title, level = 1, startNewPage = false) {
-          if (startNewPage) {
-            doc.addPage();
-            cursorY = 26;
-          } else {
-            ensureSpace(24);
-          }
-          const currentPage = doc.internal.getCurrentPageInfo().pageNumber;
-          tocEntries.push({
-            title: label ? `${label}: ${title}` : title,
-            page: currentPage,
-            level
-          });
-
-          if (level === 1) {
-            doc.setFillColor(...theme.accent);
-            doc.roundedRect(margin, cursorY - 5, contentW, 16, 2, 2, "F");
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(9);
-            doc.setTextColor(...theme.secondary);
-            if (label) doc.text(label.toUpperCase(), margin + 4, cursorY);
-            doc.setFontSize(14);
-            doc.setTextColor(...theme.primary);
-            doc.text(title, margin + 4, cursorY + 7);
-            cursorY += 19;
-          } else {
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(12);
-            doc.setTextColor(...theme.primary);
-            doc.text(title, margin, cursorY);
-            cursorY += 7;
-          }
-        }
-
-        function addJustifiedParagraphs(rawText, fontSize = 10.5, justify = true) {
-          const blocks = String(rawText || "").split(/\n\s*\n/);
-          blocks.forEach(blk => {
-            const cleanBlk = blk.trim();
-            if (!cleanBlk) return;
-            doc.setFont("helvetica", "normal");
-            doc.setFontSize(fontSize);
-            doc.setTextColor(30, 41, 59);
-            const lines = doc.splitTextToSize(cleanBlk, contentW);
-            lines.forEach((line, i) => {
-              ensureSpace(6.2);
-              const isLast = i === lines.length - 1 || !justify;
-              drawJustifiedLine(line, margin, cursorY, contentW, isLast);
-              cursorY += 5.7;
-            });
-            cursorY += 3.5;
-          });
-        }
-
-        function addSubbabIllustration(imgBase64, captionText) {
-          if (!imgBase64) return;
-          const imgW = contentW;
-          const imgH = 74;
-          const capText = captionText || "Ilustrasi konsep pembelajaran";
-          const capLines = doc.splitTextToSize(capText, contentW);
-          const totalH = imgH + capLines.length * 4.5 + 8;
-
-          ensureSpace(totalH);
-          try {
-            doc.addImage(imgBase64, margin, cursorY, imgW, imgH);
-          } catch (e) {
-            const fb = createFallbackIllustration(capText, theme);
-            doc.addImage(fb, margin, cursorY, imgW, imgH);
-          }
-          doc.setDrawColor(203, 213, 225);
-          doc.rect(margin, cursorY, imgW, imgH);
-
-          cursorY += imgH + 4.5;
-          doc.setFont("helvetica", "italic");
-          doc.setFontSize(9);
-          doc.setTextColor(71, 85, 105);
-          capLines.forEach(cl => {
-            doc.text(cl, pageW / 2, cursorY, { align: "center" });
-            cursorY += 4.3;
-          });
-          cursorY += 5;
-        }
-
-        function addCalloutBox(title, bodyText, bgRgb, borderRgb) {
-          if (!bodyText) return;
-          const wrapped = doc.splitTextToSize(`${title ? title + ": " : ""}${bodyText}`, contentW - 8);
-          const boxH = wrapped.length * 5.2 + 8;
-          ensureSpace(boxH + 4);
-          doc.setFillColor(...bgRgb);
-          doc.setDrawColor(...borderRgb);
-          doc.rect(margin, cursorY - 2, contentW, boxH, "FD");
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(9.8);
-          doc.setTextColor(30, 41, 59);
-          doc.text(wrapped, margin + 4, cursorY + 4);
-          cursorY += boxH + 6;
-        }
-
-        // BAB I
-        addSectionHeading("BAB I", "Pendahuluan & Tujuan Pembelajaran", 1, false);
-        addJustifiedParagraphs(currentData.pendahuluan, 10.5, true);
-
-        ensureSpace(14);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(11);
-        doc.setTextColor(...theme.primary);
-        doc.text("Tujuan Pembelajaran:", margin, cursorY);
-        cursorY += 6;
-
-        (currentData.tujuanPembelajaran || []).forEach((tp, i) => {
-          addJustifiedParagraphs(`${i + 1}. ${tp}`, 10.5, true);
+      if ((currentData.glosarium || []).length > 0) {
+        addSectionHeading("", "Glosarium Istilah Kunci", 2, false);
+        currentData.glosarium.forEach(g => {
+          addJustifiedParagraphs(`${g.istilah}: ${g.arti}`, 10, true);
         });
+      }
 
-        // BAB II (WITH ILLUSTRATIONS PER SUBBAB)
-        addSectionHeading("BAB II", "Uraian Materi Bergambar", 1, true);
-        babList.forEach((sub, idx) => {
-          addSectionHeading("", sub.judulSubbab, 2, idx > 0);
-          addSubbabIllustration(babImages[idx], sub.captionGambar || sub.judulSubbab);
-          addJustifiedParagraphs(sub.uraian, 10.5, true);
-          addCalloutBox("Contoh / Studi Kasus", sub.contohKasus, [248, 250, 252], theme.secondary);
-          addCalloutBox("Catatan Penting", sub.catatanPenting, theme.accent, theme.primary);
-        });
+      // BAB IV: LKPD
+      addSectionHeading("BAB IV", currentData.lkpd.judulLkpd || "Lembar Kerja Peserta Didik (LKPD)", 1, true);
 
-        // BAB III: RINGKASAN & GLOSARIUM
-        addSectionHeading("BAB III", "Ringkasan Materi & Glosarium", 1, true);
-        (currentData.ringkasanMateri || []).forEach(poin => {
-          addJustifiedParagraphs(`• ${poin}`, 10.5, true);
-        });
+      doc.setDrawColor(148, 163, 184);
+      doc.rect(margin, cursorY, contentW, 20);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(51, 65, 85);
+      doc.text("Nama Siswa / Kelompok : ...........................................................", margin + 4, cursorY + 7);
+      doc.text("Kelas / Tanggal                 : ...........................................................", margin + 4, cursorY + 15);
+      cursorY += 27;
 
-        if ((currentData.glosarium || []).length > 0) {
-          addSectionHeading("", "Glosarium Istilah Kunci", 2, false);
-          currentData.glosarium.forEach(g => {
-            addJustifiedParagraphs(`${g.istilah}: ${g.arti}`, 10, true);
-          });
-        }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.setTextColor(...theme.primary);
+      doc.text("Petunjuk Pengerjaan:", margin, cursorY);
+      cursorY += 6;
+      (currentData.lkpd.petunjuk || []).forEach((pt, idx) => {
+        addJustifiedParagraphs(`${idx + 1}. ${pt}`, 10, true);
+      });
+      cursorY += 2;
 
-        // BAB IV: LKPD
-        addSectionHeading("BAB IV", currentData.lkpd.judulLkpd || "Lembar Kerja Peserta Didik (LKPD)", 1, true);
-
-        doc.setDrawColor(148, 163, 184);
-        doc.rect(margin, cursorY, contentW, 20);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        doc.setTextColor(51, 65, 85);
-        doc.text("Nama Siswa / Kelompok : ...........................................................", margin + 4, cursorY + 7);
-        doc.text("Kelas / Tanggal                 : ...........................................................", margin + 4, cursorY + 15);
-        cursorY += 27;
-
+      (currentData.lkpd.soalAktivitas || []).forEach(item => {
+        ensureSpace(36);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10.5);
-        doc.setTextColor(...theme.primary);
-        doc.text("Petunjuk Pengerjaan:", margin, cursorY);
-        cursorY += 6;
-        (currentData.lkpd.petunjuk || []).forEach((pt, idx) => {
-          addJustifiedParagraphs(`${idx + 1}. ${pt}`, 10, true);
+        doc.setTextColor(15, 23, 42);
+        const qLines = doc.splitTextToSize(`${item.nomor}. ${item.pertanyaan}`, contentW);
+        qLines.forEach(l => {
+          ensureSpace(6);
+          doc.text(l, margin, cursorY);
+          cursorY += 5.5;
         });
-        cursorY += 2;
+        ensureSpace(24);
+        doc.setDrawColor(203, 213, 225);
+        doc.rect(margin, cursorY + 1, contentW, 19);
+        doc.setFontSize(8.5);
+        doc.setTextColor(148, 163, 184);
+        doc.text("Jawaban / Pembahasan:", margin + 3, cursorY + 6);
+        cursorY += 25;
+      });
 
-        (currentData.lkpd.soalAktivitas || []).forEach(item => {
-          ensureSpace(36);
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(10.5);
-          doc.setTextColor(15, 23, 42);
-          const qLines = doc.splitTextToSize(`${item.nomor}. ${item.pertanyaan}`, contentW);
-          qLines.forEach(l => {
-            ensureSpace(6);
-            doc.text(l, margin, cursorY);
-            cursorY += 5.5;
-          });
-          ensureSpace(24);
-          doc.setDrawColor(203, 213, 225);
-          doc.rect(margin, cursorY + 1, contentW, 19);
-          doc.setFontSize(8.5);
-          doc.setTextColor(148, 163, 184);
-          doc.text("Jawaban / Pembahasan:", margin + 3, cursorY + 6);
-          cursorY += 25;
-        });
+      // LAMPIRAN
+      addSectionHeading("LAMPIRAN", "Kunci Jawaban LKPD & Daftar Pustaka", 1, true);
+      addSectionHeading("", "Kunci Jawaban & Pembahasan Singkat", 2, false);
+      (currentData.lkpd.soalAktivitas || []).forEach(item => {
+        addJustifiedParagraphs(`Soal ${item.nomor}: ${item.kunciJawaban}`, 10, true);
+      });
 
-        // LAMPIRAN: KUNCI JAWABAN & DAFTAR PUSTAKA
-        addSectionHeading("LAMPIRAN", "Kunci Jawaban LKPD & Daftar Pustaka", 1, true);
-        addSectionHeading("", "Kunci Jawaban & Pembahasan Singkat", 2, false);
-        (currentData.lkpd.soalAktivitas || []).forEach(item => {
-          addJustifiedParagraphs(`Soal ${item.nomor}: ${item.kunciJawaban}`, 10, true);
-        });
+      addSectionHeading("", "Daftar Pustaka", 2, false);
+      (currentData.daftarPustaka || []).forEach(ref => {
+        addJustifiedParagraphs(ref, 10, false);
+      });
 
-        addSectionHeading("", "Daftar Pustaka", 2, false);
-        (currentData.daftarPustaka || []).forEach(ref => {
-          addJustifiedParagraphs(ref, 10, false);
-        });
+      // TOC ON PAGE 2
+      doc.setPage(tocPageNumber);
+      doc.setFillColor(...theme.primary);
+      doc.rect(0, 0, pageW, 24, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("DAFTAR ISI", margin, 16);
 
-        // RENDER ACCURATE TOC ON PAGE 2
-        doc.setPage(tocPageNumber);
-        doc.setFillColor(...theme.primary);
-        doc.rect(0, 0, pageW, 24, "F");
-        doc.setTextColor(255, 255, 255);
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(16);
-        doc.text("DAFTAR ISI", margin, 16);
+      let tocY = 38;
+      tocEntries.forEach(entry => {
+        if (tocY > pageH - 25) return;
+        const isMain = entry.level === 1;
+        doc.setFont("helvetica", isMain ? "bold" : "normal");
+        doc.setFontSize(isMain ? 10.5 : 9.5);
+        doc.setTextColor(isMain ? theme.primary[0] : 71, isMain ? theme.primary[1] : 85, isMain ? theme.primary[2] : 105);
 
-        let tocY = 38;
-        tocEntries.forEach(entry => {
-          if (tocY > pageH - 25) return;
-          const isMain = entry.level === 1;
-          doc.setFont("helvetica", isMain ? "bold" : "normal");
-          doc.setFontSize(isMain ? 10.5 : 9.5);
-          doc.setTextColor(isMain ? theme.primary[0] : 71, isMain ? theme.primary[1] : 85, isMain ? theme.primary[2] : 105);
+        const indent = isMain ? margin : margin + 6;
+        const cleanTitle = entry.title.length > 72 ? entry.title.substring(0, 69) + "..." : entry.title;
+        doc.text(cleanTitle, indent, tocY);
 
-          const indent = isMain ? margin : margin + 6;
-          const cleanTitle = entry.title.length > 72 ? entry.title.substring(0, 69) + "..." : entry.title;
-          doc.text(cleanTitle, indent, tocY);
+        const pageStr = String(entry.page);
+        doc.text(pageStr, pageW - margin, tocY, { align: "right" });
 
-          const pageStr = String(entry.page);
-          doc.text(pageStr, pageW - margin, tocY, { align: "right" });
-
-          doc.setDrawColor(203, 213, 225);
-          doc.setLineDashPattern([1, 1.5], 0);
-          const textW = doc.getTextWidth(cleanTitle);
-          if (indent + textW + 4 < pageW - margin - 10) {
-            doc.line(indent + textW + 3, tocY, pageW - margin - 8, tocY);
-          }
-          doc.setLineDashPattern([], 0);
-          tocY += isMain ? 8.5 : 6.8;
-        });
-
-        // HEADERS & PAGE NUMBERS ON PAGES 2+
-        const totalPages = doc.internal.getNumberOfPages();
-        for (let p = 2; p <= totalPages; p++) {
-          doc.setPage(p);
-          if (p > 2) {
-            doc.setFont("helvetica", "italic");
-            doc.setFontSize(8.5);
-            doc.setTextColor(100, 116, 139);
-            doc.text(`${currentData.judulBuku} — ${mapel} (${kelas})`, margin, 13);
-            doc.setDrawColor(226, 232, 240);
-            doc.line(margin, 15, pageW - margin, 15);
-          }
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(9);
-          doc.setTextColor(100, 116, 139);
-          doc.text(sekolah, margin, pageH - 10);
-          doc.text(`Halaman ${p} dari ${totalPages}`, pageW - margin, pageH - 10, { align: "right" });
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineDashPattern([1, 1.5], 0);
+        const textW = doc.getTextWidth(cleanTitle);
+        if (indent + textW + 4 < pageW - margin - 10) {
+          doc.line(indent + textW + 3, tocY, pageW - margin - 8, tocY);
         }
+        doc.setLineDashPattern([], 0);
+        tocY += isMain ? 8.5 : 6.8;
+      });
 
-        const safeFilename = currentData.judulBuku.replace(/[^a-zA-Z0-9]/g, "_").substring(0, 35);
-        doc.save(`Buku_Bergambar_${safeFilename}.pdf`);
-        showToast(`Buku PDF (${totalPages} halaman) bergambar & rata kiri-kanan berhasil diunduh!`);
-      } catch (err) {
-        alert("Gagal membuat PDF: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
+      // HEADERS & PAGE NUMBERS
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let p = 2; p <= totalPages; p++) {
+        doc.setPage(p);
+        if (p > 2) {
+          doc.setFont("helvetica", "italic");
+          doc.setFontSize(8.5);
+          doc.setTextColor(100, 116, 139);
+          doc.text(`${currentData.judulBuku} — ${mapel} (${kelas})`, margin, 13);
+          doc.setDrawColor(226, 232, 240);
+          doc.line(margin, 15, pageW - margin, 15);
+        }
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.setTextColor(100, 116, 139);
+        doc.text(sekolah, margin, pageH - 10);
+        doc.text(`Halaman ${p} dari ${totalPages}`, pageW - margin, pageH - 10, { align: "right" });
       }
+
+      const safeFilename = currentData.judulBuku.replace(/[^a-zA-Z0-9]/g, "_").substring(0, 35);
+      doc.save(`Buku_Bergambar_${safeFilename}.pdf`);
+      showToast(`Buku PDF (${totalPages} halaman) bergambar & rata kiri-kanan berhasil diunduh!`);
     }
 
     // ==========================================
-    // 7. EXPORT 2: COMPLETE PPTX
+    // 7. EXPORT 2: COMPLETE PPTX WITH GUARANTEED IMAGES
     // ==========================================
     async function downloadPPTX() {
       const btn = document.getElementById("btnDownloadPPT");
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<div class="text-xs font-bold text-amber-800 flex items-center gap-2"><span class="loader"></span> Menyusun Slide Lengkap...</div>`;
+      btn.innerHTML = `<div class="text-xs font-bold text-amber-800 flex items-center gap-2"><span class="loader"></span> Menyusun Slide &amp; Bagan...</div>`;
 
       try {
         const pptx = new PptxGenJS();
@@ -1263,9 +1290,7 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
         const kelas = document.getElementById("inpKelas").value.trim() || "";
 
         const slidesData = currentData.slides || [];
-        const imagesBase64 = await Promise.all(
-          slidesData.map(sl => getContextualImage(sl.catatanVisual, sl.judulSlide, theme))
-        );
+        const slide0Img = getSlideImage(0);
 
         const coverSlide = pptx.addSlide();
         coverSlide.transition = { type: "fade", speed: "med" };
@@ -1285,8 +1310,8 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
           x: 0.7, y: 4.75, w: 8.0, h: 0.4, fontSize: 13, bold: true, color: "FFFFFF"
         });
 
-        if (imagesBase64[0]) {
-          coverSlide.addImage({ data: imagesBase64[0], x: 9.2, y: 1.15, w: 3.5, h: 3.4, rounding: true });
+        if (slide0Img) {
+          coverSlide.addImage({ data: slide0Img, x: 9.1, y: 1.3, w: 3.65, h: 2.05 });
         }
 
         slidesData.forEach((sl, idx) => {
@@ -1304,8 +1329,9 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
             });
           }
 
-          const hasImg = Boolean(imagesBase64[idx]);
-          const textBoxW = hasImg ? 7.5 : 12.1;
+          const imgData = getSlideImage(idx);
+          const hasImg = Boolean(imgData);
+          const textBoxW = hasImg ? 7.4 : 12.1;
           const mainCardH = sl.kotakSorotan ? 3.05 : 3.9;
 
           slide.addShape(pptx.ShapeType.roundRect, {
@@ -1334,15 +1360,15 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
 
           if (hasImg) {
             slide.addShape(pptx.ShapeType.roundRect, {
-              x: 8.3, y: 1.18, w: 4.43, h: 3.89,
+              x: 8.2, y: 1.18, w: 4.53, h: 3.89,
               fill: { color: "FFFFFF" }, line: { color: theme.hexS, pt: 1.5 }
             });
             slide.addImage({
-              data: imagesBase64[idx],
-              x: 8.45, y: 1.32, w: 4.13, h: 3.05
+              data: imgData,
+              x: 8.35, y: 1.45, w: 4.23, h: 2.38
             });
-            slide.addText(`Ilustrasi: ${sl.catatanVisual || sl.judulSlide}`, {
-              x: 8.45, y: 4.45, w: 4.13, h: 0.48, fontSize: 10, italic: true, color: theme.hexP, align: "center"
+            slide.addText("Bagan Konsep Visual", {
+              x: 8.35, y: 4.1, w: 4.23, h: 0.45, fontSize: 11, italic: true, color: theme.hexP, align: "center"
             });
           }
 
@@ -1360,7 +1386,7 @@ Wajib: buat array "slides" sebanyak 9 slide dan pastikan JSON valid 100%.`;
 
         const safeFilename = currentData.judulBuku.replace(/[^a-zA-Z0-9]/g, "_").substring(0, 35);
         await pptx.writeFile({ fileName: `Presentasi_Lengkap_${safeFilename}.pptx` });
-        showToast("PPTX lengkap berhasil diunduh!");
+        showToast("PPTX lengkap dengan bagan visual berhasil diunduh!");
       } catch (err) {
         alert("Gagal membuat PPTX: " + err.message);
       } finally {
